@@ -21,11 +21,12 @@ button:focus-visible,label.pill:focus-within{outline:2px solid var(--pink);outli
 
 
 /* ---------- speculative layer: a second world's sky, drifting spores, a field log, specimen scans ---------- */
-.planet{position:absolute;z-index:0;pointer-events:none;background:center/100% 100% no-repeat;image-rendering:pixelated}
-.planet.big{right:-14vw;top:18vh;width:58vw;aspect-ratio:1;opacity:.6}
+.planet{position:absolute;z-index:0;pointer-events:none;border-radius:50%}
+.planet.big{right:-14vw;top:18vh;width:58vw;aspect-ratio:1;background:radial-gradient(circle at 34% 30%,#ffd6f3 0,#da33d5 22%,#5728a1 52%,#11255c 75%);opacity:.55;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 70%);mask-image:radial-gradient(circle,#000 62%,transparent 70%)}
+.planet.big::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#11255c55 3px 5px);border-radius:50%}
 
-.ring{position:absolute;z-index:0;right:-30vw;top:calc(18vh + 22vw);width:92vw;height:9vw;background:center/100% 100% no-repeat;image-rendering:pixelated;rotate:-12deg;pointer-events:none;opacity:.8}
-.planet.moon{left:9vw;top:64vh;width:7vw;aspect-ratio:1;opacity:.9}
+.ring{position:absolute;z-index:0;right:-30vw;top:calc(18vh + 22vw);width:92vw;height:9vw;border-radius:50%;border:2px solid #d2e11f88;box-shadow:0 0 18px #d2e11f44,inset 0 0 18px #d2e11f33;rotate:-12deg;pointer-events:none}
+.planet.moon{left:9vw;top:64vh;width:7vw;aspect-ratio:1;background:radial-gradient(circle at 35% 35%,#fff,#9ffcff 40%,#2958d9 80%);opacity:.8;box-shadow:0 0 30px #9ffcff66}
 .spore{position:absolute;z-index:9;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 18px var(--c);pointer-events:none;animation:drift2 var(--t) ease-in-out infinite alternate;animation-delay:var(--dl)}
 @keyframes drift2{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
 .log{position:fixed;z-index:21;left:max(2vw,12px);top:14px;max-width:min(360px,70vw);background:#11255c99;padding:6px 10px;border-radius:10px;font:11px/1.55 "Space Mono",ui-monospace,monospace;color:#f4f6ee;text-shadow:0 0 6px #11255c,0 0 2px #11255c;pointer-events:none;letter-spacing:.02em}
@@ -532,9 +533,6 @@ const sphere=(n,cols,lx,ly,scan)=>{const c=cv(n,n),x=c.getContext('2d'),d=x.crea
 const ring=(w,h,col,gap)=>{const c=cv(w,h),x=c.getContext('2d');x.fillStyle=col;const N=Math.round((w+h)*1.6);
   for(let k=0;k<N;k++){if(gap&&k%gap===gap-1)continue;const a=k/N*Math.PI*2,px=Math.round(w/2-.5+Math.cos(a)*(w/2-1)),py=Math.round(h/2-.5+Math.sin(a)*(h/2-1));x.fillRect(px,py,1,1)}return c.toDataURL()};
 const big=document.querySelector('.planet.big'),moon=document.querySelector('.planet.moon'),rg=document.querySelector('.ring');
-if(big)big.style.backgroundImage=`url(${sphere(56,['#ffd6f3','#da33d5','#5728a1','#11255c'],.34,.3,true)})`;
-if(moon)moon.style.backgroundImage=`url(${sphere(14,['#ffffff','#9ffcff','#2958d9'],.35,.35,false)})`;
-if(rg)rg.style.backgroundImage=`url(${ring(140,14,'#d2e11f',7)})`;
 document.documentElement.style.setProperty('--pxring',`url(${ring(22,22,'#9ffcff',0)})`);
 const a=document.getElementById('aurc');if(a){const x=a.getContext('2d'),W=a.width,H=a.height,im=x.createImageData(W,H),P=['#2bff88','#9ffcff','#da33d5'].map(hex);
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
