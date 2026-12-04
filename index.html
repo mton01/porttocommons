@@ -45,8 +45,11 @@ button:focus-visible,label.pill:focus-within{outline:2px solid var(--pink);outli
 .frag.list{font:400 clamp(11px,1vw,13px)/1.6 "Space Mono",monospace;font-style:normal;letter-spacing:.06em;color:#fff6b0;max-width:min(240px,36vw)}
 .frag.snd{font:700 clamp(18px,2vw,30px)/1 "Space Mono",monospace;font-style:normal;color:#d2e11f;letter-spacing:.04em}
 .prologue p:nth-child(2){margin-left:8vw}.prologue p:nth-child(3){margin-left:3vw}.prologue p:nth-child(4){margin-left:6vw}
-.aurora{position:absolute;z-index:0;left:-10%;right:-10%;top:4vh;height:70vh;pointer-events:none;opacity:.7;mix-blend-mode:screen}
-.aurora canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.aurora{position:absolute;z-index:0;left:-10%;right:-10%;top:4vh;height:70vh;pointer-events:none;opacity:.75;mix-blend-mode:screen;filter:blur(18px)}
+.aurora i{position:absolute;left:0;right:0;height:22%;border-radius:50%;background:linear-gradient(90deg,transparent,#2bff88 25%,#9ffcff 50%,#da33d5 75%,transparent);animation:aur 14s ease-in-out infinite alternate}
+.aurora i:nth-child(2){top:30%;animation-duration:19s;animation-delay:-6s;opacity:.7}
+.aurora i:nth-child(3){top:55%;animation-duration:23s;animation-delay:-11s;opacity:.5}
+@keyframes aur{0%{transform:translateX(-8%) skewY(-4deg) scaleY(.6)}50%{transform:translateX(5%) skewY(3deg) scaleY(1.2)}100%{transform:translateX(10%) skewY(-2deg) scaleY(.8)}}
 .fieldlines{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .fieldlines path{fill:none;stroke:#9ffcff;stroke-width:3;stroke-linecap:butt;shape-rendering:crispEdges;stroke-dasharray:3 9;opacity:.65;animation:flow 6s steps(24) infinite}
 .fieldlines path:nth-child(3n){stroke:#d2e11f;animation-duration:9s}.fieldlines path:nth-child(3n+1){stroke:#ff9be6;animation-duration:7.5s}
@@ -116,7 +119,7 @@ label.pill,.pill{font-size:13px}
   <button class="skip" id="introSkip">skip</button>
 </div>
 <div class="stars" id="stars" data-d=".12" aria-hidden="true"></div>
-<div class="aurora" data-d=".18" aria-hidden="true"><canvas id="aurc" width="96" height="44"></canvas></div><div class="planet big" data-d=".3" aria-hidden="true"></div><div class="ring" data-d=".3" aria-hidden="true"></div><div class="planet moon" data-d=".2" aria-hidden="true"></div>
+<div class="aurora" data-d=".18" aria-hidden="true"><i></i><i></i><i></i></div><div class="planet big" data-d=".3" aria-hidden="true"></div><div class="ring" data-d=".3" aria-hidden="true"></div><div class="planet moon" data-d=".2" aria-hidden="true"></div>
 <header class="land" id="top">
   <span data-d="-.2" class="dw" style="top:12%;left:14%"><img class="drift" src="p04.webp" alt=""></span>
   <span data-d="-.3" class="dw" style="top:70%;left:8%"><img class="drift" src="p14.webp" alt="" style="animation-delay:-3s"></span>
@@ -534,13 +537,6 @@ const ring=(w,h,col,gap)=>{const c=cv(w,h),x=c.getContext('2d');x.fillStyle=col;
   for(let k=0;k<N;k++){if(gap&&k%gap===gap-1)continue;const a=k/N*Math.PI*2,px=Math.round(w/2-.5+Math.cos(a)*(w/2-1)),py=Math.round(h/2-.5+Math.sin(a)*(h/2-1));x.fillRect(px,py,1,1)}return c.toDataURL()};
 const big=document.querySelector('.planet.big'),moon=document.querySelector('.planet.moon'),rg=document.querySelector('.ring');
 document.documentElement.style.setProperty('--pxring',`url(${ring(22,22,'#9ffcff',0)})`);
-const a=document.getElementById('aurc');if(a){const x=a.getContext('2d'),W=a.width,H=a.height,im=x.createImageData(W,H),P=['#2bff88','#9ffcff','#da33d5'].map(hex);
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
-  const draw=()=>{for(let y=0;y<H;y++)for(let i=0;i<W;i++){let v=0,ci=0;
-      for(let b=0;b<3;b++){const cy=H*(.18+b*.27)+Math.sin(i*.09+t*(.6+b*.2)+b*2)*H*.08,dist=Math.abs(y-cy)/(H*.09*(1+.5*Math.sin(i*.05-t*.4+b)));const e=Math.max(0,1-dist)*(1-b*.25)*Math.max(0,Math.sin(i/W*Math.PI));if(e>v){v=e;ci=Math.min(2,Math.floor(i/W*3+Math.sin(t*.3+b)*.4+.2))}}
-      const o=(y*W+i)*4,lv=v*4+(B[y%4][i%4]/16-.5);const q=Math.max(0,Math.min(3,Math.floor(lv)));const c=P[Math.max(0,ci)];
-      im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=q*70}
-    x.putImageData(im,0,0)};
-  draw();if(!still)setInterval(()=>{t+=.25;draw()},140)}})();
+})();
 </script>
 </body></html>
