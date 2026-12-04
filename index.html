@@ -167,7 +167,9 @@ label.pill,.pill{font-size:13px}
 .bar{position:fixed;left:0;right:0;bottom:14px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 max(2vw,12px);pointer-events:none}
 .bar>*{pointer-events:auto}.bar .mid{display:flex;gap:8px}
 .fl{display:block;font-size:14px;margin:12px 0 4px}
-#ideaCard textarea,#ideaCard input,.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}.chk input{width:auto!important}
+#ideaCard textarea,#ideaCard input,[hidden]{display:none!important}
+.up{margin:14px 0 4px;padding:14px;border:1px dashed #11255c44;border-radius:16px;text-align:center}.up .thumb{margin:0 auto 10px}.uplabel{white-space:normal;text-align:center;line-height:1.3;padding:8px 18px}.up .note{margin:8px 0 0}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}.chk input{width:auto!important}
 #imgCard textarea,#imgCard input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #11255c33;border-radius:14px;background:#fbfbfd;color:var(--ink)}
 .mine{position:absolute;z-index:10;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
 .mine.sel{outline:2px dashed var(--pink);outline-offset:6px;border-radius:8px}
@@ -246,40 +248,32 @@ label.pill,.pill{font-size:13px}
 <nav class="bar" aria-label="Add to the port">
   <button class="pill" id="avBtn">Avatar</button>
   <button class="pill" id="ideaBtn">Tap into the Field</button>
-  <label class="pill" id="addImg">Add Your Being<input type="file" id="imgFile" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml" style="position:absolute;opacity:0;width:1px;height:1px"></label>
   <button class="pill" id="forumBtn">Forum</button>
 </nav>
 <div class="toast" id="toast"></div>
 
-<aside class="card" id="ideaCard" role="dialog" aria-labelledby="ideaT">
-  <button class="x" data-close aria-label="Close">×</button>
-  <h2 id="ideaT">Tap into the Field</h2>
-  <div class="note" id="shareNote">What would you add to the Commons?</div>
-  <form id="ideaForm">
-    <label class="fl" for="ideaText">Your idea</label>
-    <textarea id="ideaText" maxlength="280" rows="4" required placeholder=""></textarea>
-    <label class="fl" for="ideaName">Your name (optional)</label>
-    <input id="ideaName" maxlength="40" autocomplete="nickname">
-    <button class="pill" style="margin-top:14px">Place it in the port</button>
-  </form>
-</aside>
 <aside class="card" id="imgCard" role="dialog" aria-labelledby="imgT">
   <button class="x" data-close aria-label="Close">×</button>
-  <h2 id="imgT">Bring your being or artifact into the field</h2>
-  <img class="thumb" id="imgPrev" alt="Preview of your drawing">
+  <h2 id="imgT">Tap into the Field</h2>
+  <div class="note" id="shareNote">What would you add to the Commons?</div>
   <form id="imgForm">
+    <div class="up">
+      <img class="thumb" id="imgPrev" alt="Preview of your drawing" hidden>
+      <label class="pill uplabel" id="upLabel">Bring your being or artifact into the field<input type="file" id="imgFile" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <p class="note" id="imgNote">Optional. PNG, GIF or WebP with a transparent background collages best.</p>
+    </div>
     <label class="fl" for="imgCap">How should we greet you?</label>
-    <input id="imgCap" maxlength="60" required >
+    <input id="imgCap" maxlength="60">
     <label class="fl" for="imgPow">What’s your power?</label>
-    <input id="imgPow" maxlength="120" >
+    <input id="imgPow" maxlength="120">
     <label class="fl" for="imgVoice">What did you want to say?</label>
-    <textarea id="imgVoice" maxlength="240" rows="3" ></textarea>
+    <textarea id="imgVoice" maxlength="280" rows="3"></textarea>
     <label class="fl" for="imgBy">Your name (for the forum)</label>
     <input id="imgBy" maxlength="40" autocomplete="nickname">
-    <label class="chk"><input type="checkbox" id="imgAv"> Make this my avatar too</label>
+    <label class="chk" id="avRow" hidden><input type="checkbox" id="imgAv"> Make this my avatar too</label>
     <button class="pill" style="margin-top:14px" id="imgGo">Place it in the port</button>
+    <p class="note" id="formMsg" role="status"></p>
   </form>
-  <p class="note" id="imgNote">PNG, GIF or WebP with a transparent background collages best.</p>
 </aside>
 <section class="forum" id="forum" role="dialog" aria-labelledby="forumT" aria-modal="true">
   <div class="fhead"><div><div class="fk">SENSE LOG 2126 · FORUM</div><h2 id="forumT">Who has tapped into the field</h2></div><button class="pill" data-closef>Back to the port</button></div>
@@ -386,15 +380,19 @@ useLocal('What would you add to the Commons? (Saved on this browser only.)');
 async function place(o){const c=center();o.x=+(c.x+(Math.random()*16-8)).toFixed(2);o.y=+(c.y+(Math.random()*4-2)).toFixed(2);o.rot=Math.round(Math.random()*10-5);o.at=Date.now();
   try{const id=await DB.add(o);markMine(id);if(DB.add===local.add){pieces2=store.get('pc2-pieces',[]);render()}toast('Placed in the port. Drag it anywhere.')}
   catch(e){toast(e&&e.code==='quota_exceeded'?'The port is full right now.':'That could not be saved. Try a smaller file.')}}
-$('#ideaBtn').onclick=()=>{closeAll();$('#ideaCard').classList.add('open');$('#ideaText').focus()};
-$('#ideaForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#ideaText').value.trim();if(!text)return;place({kind:'idea',text,name:$('#ideaName').value.trim()});$('#ideaText').value='';closeAll()});
+$('#ideaBtn').onclick=()=>{closeAll();$('#imgCard').classList.add('open')};
 let pending=null;
+function resetForm(){pending=null;['#imgCap','#imgPow','#imgVoice','#imgBy'].forEach(q=>$(q).value='');$('#imgAv').checked=false;$('#imgPrev').hidden=true;$('#avRow').hidden=true;$('#upLabel').firstChild.textContent='Bring your being or artifact into the field';$('#formMsg').textContent=''}
 $('#imgFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>20*1024*1024){toast('Please use a file under 20 MB.');return}
-  pending=f;$('#imgPrev').src=URL.createObjectURL(f);['#imgCap','#imgPow','#imgVoice'].forEach(q=>$(q).value='');$('#imgAv').checked=false;closeAll();$('#imgCard').classList.add('open')});
-$('#imgForm').addEventListener('submit',async e=>{e.preventDefault();if(!pending)return;const go=$('#imgGo');go.disabled=true;go.textContent='Uploading…';
-  try{const up=await DB.upload(pending);const o={kind:'img',w:14,cap:$('#imgCap').value.trim(),power:$('#imgPow').value.trim(),voice:$('#imgVoice').value.trim(),by:$('#imgBy').value.trim()};if(typeof up==='string')o.src=up;else o.asset=up.asset;await place(o);if($('#imgAv').checked&&typeof setAv==='function')setAv({id:'own',src:srcOf(o)});closeAll()}
+  pending=f;$('#imgPrev').src=URL.createObjectURL(f);$('#imgPrev').hidden=false;$('#avRow').hidden=false;$('#upLabel').firstChild.textContent='Choose a different drawing'});
+$('#imgForm').addEventListener('submit',async e=>{e.preventDefault();const cap=$('#imgCap').value.trim(),power=$('#imgPow').value.trim(),voice=$('#imgVoice').value.trim(),by=$('#imgBy').value.trim();
+  if(!pending&&!voice&&!cap){$('#formMsg').textContent='Add a drawing, or write something to say.';return}
+  const go=$('#imgGo');go.disabled=true;go.textContent=pending?'Uploading…':'Placing…';
+  try{if(pending){const up=await DB.upload(pending);const o={kind:'img',w:14,cap,power,voice,by};if(typeof up==='string')o.src=up;else o.asset=up.asset;await place(o);if($('#imgAv').checked&&typeof setAv==='function')setAv({id:'own',src:srcOf(o)})}
+      else await place({kind:'idea',text:voice||cap,name:by||cap,cap,power});
+    resetForm();closeAll()}
   catch(err){toast(String(err&&err.message)==='noassets'?'Only people invited to edit or contribute can upload here.':'That upload did not work. Try a smaller file.')}
-  go.disabled=false;go.textContent='Place it in the port';pending=null});
+  go.disabled=false;go.textContent='Place it in the port'});
 // drag, resize, remove
 let pd=null;
 contrib.addEventListener('pointerdown',e=>{const el=e.target.closest('.mine');if(!el)return;showTools(el.dataset.id);const r=scene.getBoundingClientRect();pd={el,id:el.dataset.id,r,moved:false};el.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -468,7 +466,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const ring
   addEventListener('pointerdown',e=>{if(e.target.closest('button,label,input,textarea,.card,.mine'))return;for(let k=0;k<3;k++)setTimeout(()=>ring(e.clientX,e.clientY),k*180)})}
 {const hs=[...document.querySelectorAll('.mehalo')],me=$('#me');const place=()=>{const on=me.classList.contains('on');hs.forEach(h=>{h.style.display=on?'block':'none';if(!on)return;const r=me.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.1;h.style.width=h.style.height=s+'px';h.style.left=(r.left+r.width/2-s/2)+'px';h.style.top=(r.top+r.height/2-s/2)+'px'});requestAnimationFrame(place)};place()}
 /* ---------- voices: the plants and animals here speak, now and then on their own, and whenever you tap them ---------- */
-{const V={plant:['Cordgrass here. I hold this whole shoreline together with my roots. You’re welcome.','Alterniflora. I stand in the tide twice a day and I don’t mind.','Patens. I grow in soft cowlicks just above the high tide. Lie down in me.','The mussels and I have an arrangement. They hold my roots, I hold the mud.','Glasswort. Salt is my favorite flavor.','We used to be called a wasteland. Now look at us.','I drink the salt and give back the ground.','Shh. The fiddler crabs are napping.','We grew back. Everyone grew back.'],
+{const V={plant:['Alterniflora. I stand in the tide twice a day and I don’t mind.','Patens. I grow in soft cowlicks just above the high tide. Lie down in me.','The mussels and I have an arrangement. They hold my roots, I hold the mud.','Glasswort. Salt is my favorite flavor.','We used to be called a wasteland. Now look at us.','I drink the salt and give back the ground.','Shh. The fiddler crabs are napping.','We grew back. Everyone grew back.'],
   whale:['I sing south every spring. You can come, if you can keep up.','Hello, small one. I felt you looking.'],
   fish:['Follow us! Our noses carry a map of the whole sea.'],
   oyster:['Atlantic ribbed mussels. We filter the bay, gallon after gallon.','Don\'t worry! We got it! We\'ve been holding the marsh edge for years now!','We hold on with our threads. To the marsh, to each other. That’s the trick.','Clump with us. It’s safer together.'],
@@ -477,7 +475,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const ring
   pilings:['The mussels live on me now. I’ve never been so popular.'],
   tank:['I used to hold oil. Now I hold a garden. It’s lighter.'],
   digger:['I dig for marsh restoration now. I like this better.'],
-  marsh:['Cordgrass here. I hold this whole shoreline together with my roots. You’re welcome.','Alterniflora. I stand in the tide twice a day and I don’t mind.','Patens. I grow in soft cowlicks just above the high tide. Lie down in me.','The mussels and I have an arrangement. They hold my roots, I hold the mud.','Glasswort. Salt is my favorite flavor.','We used to be called a wasteland. Now look at us.','I drink the salt and give back the ground.','Shh. The fiddler crabs are napping.','We grew back. Everyone grew back.'],
+  marsh:['Alterniflora. I stand in the tide twice a day and I don’t mind.','Patens. I grow in soft cowlicks just above the high tide. Lie down in me.','The mussels and I have an arrangement. They hold my roots, I hold the mud.','Glasswort. Salt is my favorite flavor.','We used to be called a wasteland. Now look at us.','I drink the salt and give back the ground.','Shh. The fiddler crabs are napping.','We grew back. Everyone grew back.'],
   figure:['Shh. I’m listening to the eels.']};
   const kindOf=el=>{if(el.closest('.whalebox'))return['whale','humpback whale','Megaptera novaeangliae'];if(el.closest('.school'))return['fish','alewife','Alosa pseudoharengus'];if(el.closest('.eel'))return['eel','American eel','Anguilla rostrata'];const src=(el.getAttribute('src')||'');
     if(/^[pq]\d/.test(src)){const y=parseFloat(el.style.top)||0,n=parseInt(src.slice(1))||0;if(y>=72)return['plant','eelgrass','Zostera marina'];if(y>=60&&y<64)return['plant','smooth cordgrass','Spartina alterniflora'];if(y>=50&&y<56)return['plant','saltmeadow cordgrass','Spartina patens'];return['plant',...[['sea lavender','Limonium carolinianum'],['glasswort','Salicornia depressa'],['marsh elder','Iva frutescens'],['seaside goldenrod','Solidago sempervirens'],['black grass','Juncus gerardii'],['switchgrass','Panicum virgatum'],['northern bayberry','Morella pensylvanica']][n%7]]}if(src.startsWith('u_gold'))return['oyster','Atlantic ribbed mussel','Geukensia demissa'];if(src.startsWith('u_star'))return['star','Forbes sea star','Asterias forbesi'];
@@ -500,7 +498,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const ring
 
 /* ---------- arrival: the lore types itself out on black, then Enter ---------- */
 {const LORE=[
- ['','The sun came in thinner. It had for years. Heat, then storm, then heat again. The cracks in the sky brought cracks in the System. To survive, we went to confront deep time and found the Old Ways. And slowly, we could begin to hear again. The buzzing, humming, pulling, tingling. The song of the waters. And Motherly Moon! She had been singing to us all along! “It’s yours and ours and all.”'],
+ ['','The sun came in harsher. It had for years. Heat, then storm, then heat again. The cracks in the sky brought cracks in the System. To survive, we went to confront deep time and found the Old Ways. And slowly, we could begin to hear again. The buzzing, humming, pulling, tingling. The song of the waters. And Motherly Moon! She had been singing to us all along! “It’s yours and ours and all.”'],
  ['','And once we met the marsh again, greeted mussels, and eels, we knew. The Port was ours and all. We always had the power.'],
  ['dim','...'],
  ['dim','It is now year 2126. The People of Providence through ritual practice learned to tap into the electromagnetic field and feel the dimension of the more than human forces. Alltogether, they have taken back the Port of Providence from its junkyard fire, toxic spewing, land hogging owners.'],
@@ -510,8 +508,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const ring
  let i=0,j=0,timer=null,done=false;
  const finish=()=>{if(done)return;done=true;clearTimeout(timer);ps.forEach((p,k)=>p.textContent=LORE[k][1]);ps[ps.length-1].appendChild(cur);go.classList.add('show');$('#introSkip').style.display='none';setTimeout(()=>go.focus(),400)};
  const tick=()=>{if(i>=LORE.length)return finish();const t=LORE[i][1];j++;ps[i].textContent=t.slice(0,j);ps[i].appendChild(cur);
-   if(j>=t.length){i++;j=0;timer=setTimeout(tick,i===3?1100:650);return}
-   const ch=t[j-1];timer=setTimeout(tick,ch==='.'&&LORE[i][0]==='dim'&&t==='...'?420:/[.!?]/.test(ch)?260:/[,—]/.test(ch)?120:24)};
+   if(j>=t.length){i++;j=0;timer=setTimeout(tick,i===3?2200:1500);return}
+   const ch=t[j-1];timer=setTimeout(tick,ch==='.'&&LORE[i][0]==='dim'&&t==='...'?750:/[.!?”]/.test(ch)&&(j>=t.length||t[j]===' ')?950:/[,—]/.test(ch)?260:48)};
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)finish();else timer=setTimeout(tick,900);
  $('#introSkip').onclick=finish;intro.addEventListener('click',e=>{if(!e.target.closest('.go,.skip')&&!done)finish()});
  addEventListener('keydown',e=>{if(!intro.classList.contains('gone')&&!done&&(e.key===' '||e.key==='Enter')){e.preventDefault();finish()}});
