@@ -32,7 +32,13 @@ body{margin:0;color:var(--paper);font:14px/1.6 "Space Mono",ui-monospace,monospa
 .enter{display:inline-block;font:700 15px "Space Mono",monospace;background:var(--acid);color:var(--ink);padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 0 34px #d2e11f88}
 .enter:hover,.enter:focus-visible{background:var(--paper)}
 footer{padding:22px 6vw 80px;font-size:11px;line-height:1.7;color:var(--grey);border-top:1px solid #ffffff1a}
-@media (max-width:760px){#scene{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px;padding:4vh 5vw}.p,.eh,.ev,.note{position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;rotate:0deg!important}.blurb{position:relative;top:auto}.title{margin-bottom:20px}}
+@media (max-width:760px){#scene{aspect-ratio:auto;display:flex;flex-direction:column;gap:12px;padding:4vh 4vw 6vh}
+.p,.eh,.ev,.note{position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+.p{width:80%!important;margin:-4vh 0 0!important}.p.l{align-self:flex-start}.p.r{align-self:flex-end}
+.eh{margin:16px 0 0;max-width:none;font-size:26px}
+.ev{width:86%!important;margin:0}.ev:nth-of-type(odd){align-self:flex-end}
+.note{width:100%!important;margin-top:8px}
+.blurb{position:relative;top:auto;margin-top:10px}.title{margin-bottom:10px}.hero{height:auto;min-height:100svh;padding-bottom:22vh}}
 </style>
 </head>
 <body>
@@ -45,47 +51,47 @@ footer{padding:22px 6vw 80px;font-size:11px;line-height:1.7;color:var(--grey);bo
   <p class="blurb">Allens Avenue presents the issue of who is forced to live within the toxic underbelly of industrial economy. What was once spread throughout the city is now compressed into a single corridor, notably one embedded within an environmental justice community.</p>
 </header>
 <main id="scene" aria-label="An industrial timeline of the Port of Providence, collaged">
-<figure class="p" data-d="0.1" style="left:-3%;top:2%;width:60%;rotate:-2deg;z-index:2"><img src="n_cove1848.webp" alt="Painting of Providence across the harbor in 1848" loading="lazy"></figure>
-<figure class="p" data-d="0.16" style="left:46%;top:5%;width:50%;rotate:3deg;z-index:3"><img src="n_cove1849.webp" alt="Painting of the harbor in 1849 as the cove is being filled" loading="lazy"></figure>
-<figure class="p" data-d="0.08" style="left:8%;top:12%;width:64%;rotate:-1.5deg;z-index:2"><img src="n_cove1858.webp" alt="Painting from 1858 showing the hill cut away and the cove filled" loading="lazy"></figure>
-<figure class="p" data-d="0.18" style="left:56%;top:16%;width:42%;rotate:2deg;z-index:3"><img src="n_arrivals1913.webp" alt="Immigrants walking off a ship at the Port of Providence, 1913" loading="lazy"></figure>
-<figure class="p" data-d="0.12" style="left:-4%;top:23%;width:44%;rotate:-3deg;z-index:2"><img src="n_aerial1932.webp" alt="Aerial photograph of Providence and its harbor in 1932" loading="lazy"></figure>
-<figure class="p" data-d="0.06" style="left:34%;top:26%;width:62%;rotate:1.5deg;z-index:2"><img src="n_aerial1939.webp" alt="Aerial photograph of Allens Avenue and the waterfront in 1939" loading="lazy"></figure>
-<figure class="p" data-d="0.2" style="left:-2%;top:36%;width:52%;rotate:0deg;z-index:3"><img src="n_smoke.webp" alt="Drawing of a smoke plume trailing from a ship" loading="lazy"></figure>
-<figure class="p" data-d="0.14" style="left:58%;top:40%;width:38%;rotate:3deg;z-index:3"><img src="n_highway.webp" alt="Aerial photograph of the highway corridor cutting through the neighborhood" loading="lazy"></figure>
-<figure class="p" data-d="0.1" style="left:20%;top:47%;width:42%;rotate:-2deg;z-index:2"><img src="n_barrier.webp" alt="The Fox Point Hurricane Barrier closed at night" loading="lazy"></figure>
-<figure class="p" data-d="0.18" style="left:60%;top:51%;width:36%;rotate:-2deg;z-index:3"><img src="n_aerial1988.webp" alt="Aerial photograph of the waterfront in 1988" loading="lazy"></figure>
-<figure class="p" data-d="0.08" style="left:-2%;top:54%;width:40%;rotate:2deg;z-index:2"><img src="n_provport.webp" alt="Aerial photograph of the ProvPort terminal with a cargo ship and wind turbine" loading="lazy"></figure>
-<figure class="p" data-d="0.12" style="left:28%;top:61%;width:70%;rotate:0deg;z-index:2"><img src="n_scrap.webp" alt="Drawing of a scrap metal pile with cranes" loading="lazy"></figure>
-<figure class="p" data-d="0.14" style="left:46%;top:78%;width:52%;rotate:-1.5deg;z-index:3"><img src="n_ppa_flyer.webp" alt="People’s Port Authority flyer for a community meeting about the port" loading="lazy"></figure>
-<figure class="p" data-d="0.2" style="left:-2%;top:80%;width:46%;rotate:2deg;z-index:4"><img src="n_shutscrap.webp" alt="Collage of residents and organizers with a banner reading Shut the Scrap" loading="lazy"></figure>
-<figure class="p" data-d="0.08" style="left:24%;top:90%;width:56%;rotate:-1deg;z-index:2"><img src="n_ruins.webp" alt="Plants growing over old rail tracks beside the brick Atlas and Shepard warehouses" loading="lazy"></figure>
-<h2 class="eh" data-d=".04" style="left:4%;top:1%">17th–18th cent: colonial, maritime trade</h2>
-<div class="ev" data-d="-0.04" style="left:62%;top:1.5%"><b>1636</b>Providence founded at the confluence of rivers leading to Narragansett Bay; port activity begins.</div>
-<div class="ev" data-d="-0.06" style="left:40%;top:10%"><b>1700s</b>Providence River shoreline gradually industrialized; early wharves and maritime trade expand.</div>
-<h2 class="eh" data-d=".04" style="left:54%;top:12.5%">19th cent: industrial revolution and manufacturing hub</h2>
-<div class="ev" data-d="-0.05" style="left:4%;top:18%"><b>Early–mid 1800s</b>Providence becomes a national industrial center (textiles, machinery, metalwork).</div>
-<div class="ev hot" data-d="-0.08" style="left:30%;top:21%"><b>1910–1945</b>Providence Gas Company operations contaminate soil and groundwater (coal gasification byproducts including PAHs).</div>
-<h2 class="eh" data-d=".04" style="left:4%;top:30.5%">1900–1954: energy &amp; heavy metals consolidate to Allens Avenue</h2>
-<div class="ev" data-d="-0.05" style="left:64%;top:25%"><b>1921–1956</b>Rail spurs run through Allens Avenue. Warehouses and bulk storage facilities are built. Petroleum tank infrastructure is expanded.</div>
-<div class="ev hot" data-d="-0.07" style="left:62%;top:33%"><b>1938</b>Great Hurricane of 1938 devastates the Port of Providence and the Texaco oil terminal that opened along Allen’s Avenue in the early 20th c.</div>
-<div class="ev" data-d="-0.04" style="left:30%;top:38%"><b>Port facilities expanded</b>to accommodate petroleum, home heating oil, diesel, jet fuel.</div>
-<h2 class="eh" data-d=".04" style="left:54%;top:45.5%">Post WWII: port modernized, fossil fuel expands</h2>
-<div class="ev" data-d="-0.05" style="left:4%;top:44%"><b>1956</b>Completion of the Fox Point Hurricane Barrier reinforces concentration of industrial and petroleum activity south of downtown, including Allens Avenue.</div>
-<div class="ev hot" data-d="-0.08" style="left:36%;top:52%"><b>1980s</b>Electroplating industry releases significant silver into waterways.</div>
-<div class="ev" data-d="-0.04" style="left:4%;top:60%"><b>1994</b>115-acre ProvPort established as a city-affiliated nonprofit managing port lands.</div>
-<h2 class="eh" data-d=".04" style="left:4%;top:64.5%">1980s–present: environmental degradation, scrap metal expansion</h2>
-<div class="ev hot" data-d="-0.05" style="left:62%;top:60%"><b>Rhode Island Recycled Metals</b>expands operations; accused of polluted runoff and unauthorized vessel storage.</div>
-<div class="ev" data-d="-0.07" style="left:40%;top:66%"><b>Sims Metal</b>operates on waterfront, emphasizing maritime scrap export.</div>
-<div class="ev hot" data-d="-0.04" style="left:70%;top:67%"><b>March 8, 2017</b>Freight train derailment on Allens Avenue involving tank cars transporting ethanol; roadway temporarily closed.</div>
-<div class="ev hot" data-d="-0.08" style="left:4%;top:70%"><b>October 3, 2018</b>Tanker truck carrying approximately 11,500 gallons of gasoline overturns on the Allens Avenue ramp to I-95, spilling fuel into storm drainage infrastructure.</div>
-<div class="ev hot" data-d="-0.05" style="left:40%;top:72.5%"><b>Univar</b>chemical storage facility maintains 14-mile hazard evacuation radius.</div>
-<div class="ev hot" data-d="-0.09" style="left:70%;top:74%"><b>Liquefied Natural Gas (LNG)</b>project approved despite community pushback.</div>
-<div class="ev" data-d="-0.04" style="left:22%;top:77%"><b>Waterson Terminal</b>transitions from coal to renewable energy logistics and joins Green Marine certification program.</div>
-<div class="ev" data-d="-0.06" style="left:50%;top:78%"><b>Conservation Law Foundation</b>sues Shell over inadequate climate protections at storage facilities.</div>
-<div class="ev hot" data-d="-0.1" style="left:74%;top:80.5%"><b>2024</b>Several fires occur in the scrapyard of Rhode Island Recycled Metals, raising community concern and pushback.</div>
-<div class="note" data-d="-.05" style="left:4%;top:86%"><h2>Fighting back</h2><p>Residents of Washington Park and South Providence have organized for years against what they describe as environmental racism and regulatory neglect: packing public hearings, filing lawsuits, running their own air monitoring and demanding enforcement.</p><p>The grassroots People’s Port Authority emerged to challenge backroom port governance and forced greater public scrutiny of ProvPort, the nonprofit that manages city-owned port land.</p></div>
-<div class="note" data-d="-.07" style="left:56%;top:94%"><p>The tides rise against bulkhead, roots push against fill, the Community stands up against indifference, as the edge of industry becomes also an edge of possibility.</p></div>
+<figure class="p l" data-d="0.1" style="order:20;left:-3%;top:2%;width:60%;rotate:-2deg;z-index:2"><img src="n_cove1848.webp" alt="Painting of Providence across the harbor in 1848" loading="lazy"></figure>
+<figure class="p r" data-d="0.16" style="order:50;left:46%;top:5%;width:50%;rotate:3deg;z-index:3"><img src="n_cove1849.webp" alt="Painting of the harbor in 1849 as the cove is being filled" loading="lazy"></figure>
+<figure class="p l" data-d="0.08" style="order:120;left:8%;top:12%;width:64%;rotate:-1.5deg;z-index:2"><img src="n_cove1858.webp" alt="Painting from 1858 showing the hill cut away and the cove filled" loading="lazy"></figure>
+<figure class="p r" data-d="0.18" style="order:160;left:56%;top:16%;width:42%;rotate:2deg;z-index:3"><img src="n_arrivals1913.webp" alt="Immigrants walking off a ship at the Port of Providence, 1913" loading="lazy"></figure>
+<figure class="p l" data-d="0.12" style="order:230;left:-4%;top:23%;width:44%;rotate:-3deg;z-index:2"><img src="n_aerial1932.webp" alt="Aerial photograph of Providence and its harbor in 1932" loading="lazy"></figure>
+<figure class="p r" data-d="0.06" style="order:260;left:34%;top:26%;width:62%;rotate:1.5deg;z-index:2"><img src="n_aerial1939.webp" alt="Aerial photograph of Allens Avenue and the waterfront in 1939" loading="lazy"></figure>
+<figure class="p l" data-d="0.2" style="order:360;left:-2%;top:36%;width:52%;rotate:0deg;z-index:3"><img src="n_smoke.webp" alt="Drawing of a smoke plume trailing from a ship" loading="lazy"></figure>
+<figure class="p r" data-d="0.14" style="order:400;left:58%;top:40%;width:38%;rotate:3deg;z-index:3"><img src="n_highway.webp" alt="Aerial photograph of the highway corridor cutting through the neighborhood" loading="lazy"></figure>
+<figure class="p l" data-d="0.1" style="order:470;left:20%;top:47%;width:42%;rotate:-2deg;z-index:2"><img src="n_barrier.webp" alt="The Fox Point Hurricane Barrier closed at night" loading="lazy"></figure>
+<figure class="p r" data-d="0.18" style="order:510;left:60%;top:51%;width:36%;rotate:-2deg;z-index:3"><img src="n_aerial1988.webp" alt="Aerial photograph of the waterfront in 1988" loading="lazy"></figure>
+<figure class="p l" data-d="0.08" style="order:540;left:-2%;top:54%;width:40%;rotate:2deg;z-index:2"><img src="n_provport.webp" alt="Aerial photograph of the ProvPort terminal with a cargo ship and wind turbine" loading="lazy"></figure>
+<figure class="p l" data-d="0.12" style="order:610;left:28%;top:61%;width:70%;rotate:0deg;z-index:2"><img src="n_scrap.webp" alt="Drawing of a scrap metal pile with cranes" loading="lazy"></figure>
+<figure class="p r" data-d="0.14" style="order:780;left:46%;top:78%;width:52%;rotate:-1.5deg;z-index:3"><img src="n_ppa_flyer.webp" alt="People’s Port Authority flyer for a community meeting about the port" loading="lazy"></figure>
+<figure class="p l" data-d="0.2" style="order:800;left:-2%;top:80%;width:46%;rotate:2deg;z-index:4"><img src="n_shutscrap.webp" alt="Collage of residents and organizers with a banner reading Shut the Scrap" loading="lazy"></figure>
+<figure class="p l" data-d="0.08" style="order:900;left:24%;top:90%;width:56%;rotate:-1deg;z-index:2"><img src="n_ruins.webp" alt="Plants growing over old rail tracks beside the brick Atlas and Shepard warehouses" loading="lazy"></figure>
+<h2 class="eh" data-d=".04" style="order:10;left:4%;top:1%">17th–18th cent: colonial, maritime trade</h2>
+<div class="ev" data-d="-0.04" style="order:15;left:62%;top:1.5%"><b>1636</b>Providence founded at the confluence of rivers leading to Narragansett Bay; port activity begins.</div>
+<div class="ev" data-d="-0.06" style="order:100;left:40%;top:10%"><b>1700s</b>Providence River shoreline gradually industrialized; early wharves and maritime trade expand.</div>
+<h2 class="eh" data-d=".04" style="order:125;left:54%;top:12.5%">19th cent: industrial revolution and manufacturing hub</h2>
+<div class="ev" data-d="-0.05" style="order:180;left:4%;top:18%"><b>Early–mid 1800s</b>Providence becomes a national industrial center (textiles, machinery, metalwork).</div>
+<div class="ev hot" data-d="-0.08" style="order:210;left:30%;top:21%"><b>1910–1945</b>Providence Gas Company operations contaminate soil and groundwater (coal gasification byproducts including PAHs).</div>
+<h2 class="eh" data-d=".04" style="order:305;left:4%;top:30.5%">1900–1954: energy &amp; heavy metals consolidate to Allens Avenue</h2>
+<div class="ev" data-d="-0.05" style="order:250;left:64%;top:25%"><b>1921–1956</b>Rail spurs run through Allens Avenue. Warehouses and bulk storage facilities are built. Petroleum tank infrastructure is expanded.</div>
+<div class="ev hot" data-d="-0.07" style="order:330;left:62%;top:33%"><b>1938</b>Great Hurricane of 1938 devastates the Port of Providence and the Texaco oil terminal that opened along Allen’s Avenue in the early 20th c.</div>
+<div class="ev" data-d="-0.04" style="order:380;left:30%;top:38%"><b>Port facilities expanded</b>to accommodate petroleum, home heating oil, diesel, jet fuel.</div>
+<h2 class="eh" data-d=".04" style="order:455;left:54%;top:45.5%">Post WWII: port modernized, fossil fuel expands</h2>
+<div class="ev" data-d="-0.05" style="order:440;left:4%;top:44%"><b>1956</b>Completion of the Fox Point Hurricane Barrier reinforces concentration of industrial and petroleum activity south of downtown, including Allens Avenue.</div>
+<div class="ev hot" data-d="-0.08" style="order:520;left:36%;top:52%"><b>1980s</b>Electroplating industry releases significant silver into waterways.</div>
+<div class="ev" data-d="-0.04" style="order:600;left:4%;top:60%"><b>1994</b>115-acre ProvPort established as a city-affiliated nonprofit managing port lands.</div>
+<h2 class="eh" data-d=".04" style="order:645;left:4%;top:64.5%">1980s–present: environmental degradation, scrap metal expansion</h2>
+<div class="ev hot" data-d="-0.05" style="order:600;left:62%;top:60%"><b>Rhode Island Recycled Metals</b>expands operations; accused of polluted runoff and unauthorized vessel storage.</div>
+<div class="ev" data-d="-0.07" style="order:660;left:40%;top:66%"><b>Sims Metal</b>operates on waterfront, emphasizing maritime scrap export.</div>
+<div class="ev hot" data-d="-0.04" style="order:670;left:70%;top:67%"><b>March 8, 2017</b>Freight train derailment on Allens Avenue involving tank cars transporting ethanol; roadway temporarily closed.</div>
+<div class="ev hot" data-d="-0.08" style="order:700;left:4%;top:70%"><b>October 3, 2018</b>Tanker truck carrying approximately 11,500 gallons of gasoline overturns on the Allens Avenue ramp to I-95, spilling fuel into storm drainage infrastructure.</div>
+<div class="ev hot" data-d="-0.05" style="order:725;left:40%;top:72.5%"><b>Univar</b>chemical storage facility maintains 14-mile hazard evacuation radius.</div>
+<div class="ev hot" data-d="-0.09" style="order:740;left:70%;top:74%"><b>Liquefied Natural Gas (LNG)</b>project approved despite community pushback.</div>
+<div class="ev" data-d="-0.04" style="order:770;left:22%;top:77%"><b>Waterson Terminal</b>transitions from coal to renewable energy logistics and joins Green Marine certification program.</div>
+<div class="ev" data-d="-0.06" style="order:780;left:50%;top:78%"><b>Conservation Law Foundation</b>sues Shell over inadequate climate protections at storage facilities.</div>
+<div class="ev hot" data-d="-0.1" style="order:805;left:74%;top:80.5%"><b>2024</b>Several fires occur in the scrapyard of Rhode Island Recycled Metals, raising community concern and pushback.</div>
+<div class="note" data-d="-.05" style="order:860;left:4%;top:86%"><h2>Fighting back</h2><p>Residents of Washington Park and South Providence have organized for years against what they describe as environmental racism and regulatory neglect: packing public hearings, filing lawsuits, running their own air monitoring and demanding enforcement.</p><p>The grassroots People’s Port Authority emerged to challenge backroom port governance and forced greater public scrutiny of ProvPort, the nonprofit that manages city-owned port land.</p></div>
+<div class="note" data-d="-.07" style="order:940;left:56%;top:94%"><p>The tides rise against bulkhead, roots push against fill, the Community stands up against indifference, as the edge of industry becomes also an edge of possibility.</p></div>
 </main>
 <div class="enterwrap"><a class="enter fadeLink" href="index.html">Enter the Commons · 2126 →</a></div>
 <script>
