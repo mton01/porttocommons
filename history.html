@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the Commons · Port of Providence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--ink:#0a0a09;--paper:#ece9e0;--grey:#9c9a92;--acid:#d2e11f;--mag:#da33d5}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--paper);font:14px/1.6 "Space Mono",ui-monospace,monospace;overflow-x:hidden;background:var(--ink)}
+#fade{position:fixed;inset:0;background:#000;z-index:100;pointer-events:none;opacity:1;transition:opacity .8s ease}
+#fade.out{opacity:0}#fade.in{opacity:1;pointer-events:auto}
+.back{position:fixed;z-index:30;right:max(2vw,12px);bottom:14px;font:13px "Space Mono",monospace;background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;text-decoration:none}
+.back:hover,.back:focus-visible{background:var(--acid)}
+.hero{height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;overflow:hidden}
+.hero .sky{position:absolute;left:-2%;right:-2%;bottom:4vh;width:104%;opacity:.9;will-change:transform}
+.title{position:relative;font-family:"Archivo",Arial,sans-serif;font-weight:900;font-stretch:125%;font-size:clamp(44px,9vw,132px);line-height:.86;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 18vh;filter:url(#melt)}
+.blurb{position:absolute;top:58vh;max-width:560px;font-size:14px;background:#0a0a09cc;padding:8px 12px}
+#scene{position:relative;width:100%;aspect-ratio:1200/2500;margin-top:-6vh}
+.p{position:absolute;margin:0;will-change:transform}.p img{display:block;width:100%;height:auto}
+.eh{position:absolute;z-index:8;font-family:"Archivo";font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:clamp(18px,2.6vw,40px);line-height:.92;margin:0;max-width:15ch;text-shadow:0 0 16px #000,0 0 3px #000;filter:url(#melt);will-change:transform}
+.ev{position:absolute;z-index:9;width:clamp(180px,19vw,250px);background:#0a0a09e0;padding:6px 9px;font-size:11.5px;line-height:1.45;will-change:transform}
+.ev b{display:block;color:var(--acid);font-size:12px}
+.ev.hot{border-left:3px solid var(--mag)}
+.note{position:absolute;z-index:9;width:clamp(240px,30vw,420px);background:#0a0a09e8;padding:12px 14px;font-size:12.5px;will-change:transform}
+.note h2{font:900 clamp(18px,2.2vw,30px)/1 "Archivo";font-stretch:125%;text-transform:uppercase;margin:0 0 8px;color:var(--mag)}
+.note p{margin:0 0 8px}
+.enterwrap{text-align:center;padding:2vh 6vw 14vh}
+.enter{display:inline-block;font:700 15px "Space Mono",monospace;background:var(--acid);color:var(--ink);padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 0 34px #d2e11f88}
+.enter:hover,.enter:focus-visible{background:var(--paper)}
+footer{padding:22px 6vw 80px;font-size:11px;line-height:1.7;color:var(--grey);border-top:1px solid #ffffff1a}
+@media (max-width:760px){#scene{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px;padding:4vh 5vw}.p,.eh,.ev,.note{position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;rotate:0deg!important}.blurb{position:relative;top:auto}.title{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="melt"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<div id="fade"></div>
+<a class="back fadeLink" href="index.html">Back to the Commons, 2126</a>
+<header class="hero">
+  <img class="sky" data-d="-.08" src="n_skyline.webp" alt="The industrial skyline of the port over time: steamships, mills, cranes, the Texaco tank, smokestacks, wind turbines and the scrap pile">
+  <h1 class="title">Before the<br>Commons</h1>
+  <p class="blurb">Allens Avenue presents the issue of who is forced to live within the toxic underbelly of industrial economy. What was once spread throughout the city is now compressed into a single corridor, notably one embedded within an environmental justice community.</p>
+</header>
+<main id="scene" aria-label="An industrial timeline of the Port of Providence, collaged">
+<figure class="p" data-d="0.1" style="left:-3%;top:2%;width:60%;rotate:-2deg;z-index:2"><img src="n_cove1848.webp" alt="Painting of Providence across the harbor in 1848" loading="lazy"></figure>
+<figure class="p" data-d="0.16" style="left:46%;top:5%;width:50%;rotate:3deg;z-index:3"><img src="n_cove1849.webp" alt="Painting of the harbor in 1849 as the cove is being filled" loading="lazy"></figure>
+<figure class="p" data-d="0.08" style="left:8%;top:12%;width:64%;rotate:-1.5deg;z-index:2"><img src="n_cove1858.webp" alt="Painting from 1858 showing the hill cut away and the cove filled" loading="lazy"></figure>
+<figure class="p" data-d="0.18" style="left:56%;top:16%;width:42%;rotate:2deg;z-index:3"><img src="n_arrivals1913.webp" alt="Immigrants walking off a ship at the Port of Providence, 1913" loading="lazy"></figure>
+<figure class="p" data-d="0.12" style="left:-4%;top:23%;width:44%;rotate:-3deg;z-index:2"><img src="n_aerial1932.webp" alt="Aerial photograph of Providence and its harbor in 1932" loading="lazy"></figure>
+<figure class="p" data-d="0.06" style="left:34%;top:26%;width:62%;rotate:1.5deg;z-index:2"><img src="n_aerial1939.webp" alt="Aerial photograph of Allens Avenue and the waterfront in 1939" loading="lazy"></figure>
+<figure class="p" data-d="0.2" style="left:-2%;top:36%;width:52%;rotate:0deg;z-index:3"><img src="n_smoke.webp" alt="Drawing of a smoke plume trailing from a ship" loading="lazy"></figure>
+<figure class="p" data-d="0.14" style="left:58%;top:40%;width:38%;rotate:3deg;z-index:3"><img src="n_highway.webp" alt="Aerial photograph of the highway corridor cutting through the neighborhood" loading="lazy"></figure>
+<figure class="p" data-d="0.1" style="left:20%;top:47%;width:42%;rotate:-2deg;z-index:2"><img src="n_barrier.webp" alt="The Fox Point Hurricane Barrier closed at night" loading="lazy"></figure>
+<figure class="p" data-d="0.18" style="left:60%;top:51%;width:36%;rotate:-2deg;z-index:3"><img src="n_aerial1988.webp" alt="Aerial photograph of the waterfront in 1988" loading="lazy"></figure>
+<figure class="p" data-d="0.08" style="left:-2%;top:54%;width:40%;rotate:2deg;z-index:2"><img src="n_provport.webp" alt="Aerial photograph of the ProvPort terminal with a cargo ship and wind turbine" loading="lazy"></figure>
+<figure class="p" data-d="0.12" style="left:28%;top:61%;width:70%;rotate:0deg;z-index:2"><img src="n_scrap.webp" alt="Drawing of a scrap metal pile with cranes" loading="lazy"></figure>
+<figure class="p" data-d="0.14" style="left:46%;top:78%;width:52%;rotate:-1.5deg;z-index:3"><img src="n_ppa_flyer.webp" alt="People’s Port Authority flyer for a community meeting about the port" loading="lazy"></figure>
+<figure class="p" data-d="0.2" style="left:-2%;top:80%;width:46%;rotate:2deg;z-index:4"><img src="n_shutscrap.webp" alt="Collage of residents and organizers with a banner reading Shut the Scrap" loading="lazy"></figure>
+<figure class="p" data-d="0.08" style="left:24%;top:90%;width:56%;rotate:-1deg;z-index:2"><img src="n_ruins.webp" alt="Plants growing over old rail tracks beside the brick Atlas and Shepard warehouses" loading="lazy"></figure>
+<h2 class="eh" data-d=".04" style="left:4%;top:1%">17th–18th cent: colonial, maritime trade</h2>
+<div class="ev" data-d="-0.04" style="left:62%;top:1.5%"><b>1636</b>Providence founded at the confluence of rivers leading to Narragansett Bay; port activity begins.</div>
+<div class="ev" data-d="-0.06" style="left:40%;top:10%"><b>1700s</b>Providence River shoreline gradually industrialized; early wharves and maritime trade expand.</div>
+<h2 class="eh" data-d=".04" style="left:54%;top:12.5%">19th cent: industrial revolution and manufacturing hub</h2>
+<div class="ev" data-d="-0.05" style="left:4%;top:18%"><b>Early–mid 1800s</b>Providence becomes a national industrial center (textiles, machinery, metalwork).</div>
+<div class="ev hot" data-d="-0.08" style="left:30%;top:21%"><b>1910–1945</b>Providence Gas Company operations contaminate soil and groundwater (coal gasification byproducts including PAHs).</div>
+<h2 class="eh" data-d=".04" style="left:4%;top:30.5%">1900–1954: energy &amp; heavy metals consolidate to Allens Avenue</h2>
+<div class="ev" data-d="-0.05" style="left:64%;top:25%"><b>1921–1956</b>Rail spurs run through Allens Avenue. Warehouses and bulk storage facilities are built. Petroleum tank infrastructure is expanded.</div>
+<div class="ev hot" data-d="-0.07" style="left:62%;top:33%"><b>1938</b>Great Hurricane of 1938 devastates the Port of Providence and the Texaco oil terminal that opened along Allen’s Avenue in the early 20th c.</div>
+<div class="ev" data-d="-0.04" style="left:30%;top:38%"><b>Port facilities expanded</b>to accommodate petroleum, home heating oil, diesel, jet fuel.</div>
+<h2 class="eh" data-d=".04" style="left:54%;top:45.5%">Post WWII: port modernized, fossil fuel expands</h2>
+<div class="ev" data-d="-0.05" style="left:4%;top:44%"><b>1956</b>Completion of the Fox Point Hurricane Barrier reinforces concentration of industrial and petroleum activity south of downtown, including Allens Avenue.</div>
+<div class="ev hot" data-d="-0.08" style="left:36%;top:52%"><b>1980s</b>Electroplating industry releases significant silver into waterways.</div>
+<div class="ev" data-d="-0.04" style="left:4%;top:60%"><b>1994</b>115-acre ProvPort established as a city-affiliated nonprofit managing port lands.</div>
+<h2 class="eh" data-d=".04" style="left:4%;top:64.5%">1980s–present: environmental degradation, scrap metal expansion</h2>
+<div class="ev hot" data-d="-0.05" style="left:62%;top:60%"><b>Rhode Island Recycled Metals</b>expands operations; accused of polluted runoff and unauthorized vessel storage.</div>
+<div class="ev" data-d="-0.07" style="left:40%;top:66%"><b>Sims Metal</b>operates on waterfront, emphasizing maritime scrap export.</div>
+<div class="ev hot" data-d="-0.04" style="left:70%;top:67%"><b>March 8, 2017</b>Freight train derailment on Allens Avenue involving tank cars transporting ethanol; roadway temporarily closed.</div>
+<div class="ev hot" data-d="-0.08" style="left:4%;top:70%"><b>October 3, 2018</b>Tanker truck carrying approximately 11,500 gallons of gasoline overturns on the Allens Avenue ramp to I-95, spilling fuel into storm drainage infrastructure.</div>
+<div class="ev hot" data-d="-0.05" style="left:40%;top:72.5%"><b>Univar</b>chemical storage facility maintains 14-mile hazard evacuation radius.</div>
+<div class="ev hot" data-d="-0.09" style="left:70%;top:74%"><b>Liquefied Natural Gas (LNG)</b>project approved despite community pushback.</div>
+<div class="ev" data-d="-0.04" style="left:22%;top:77%"><b>Waterson Terminal</b>transitions from coal to renewable energy logistics and joins Green Marine certification program.</div>
+<div class="ev" data-d="-0.06" style="left:50%;top:78%"><b>Conservation Law Foundation</b>sues Shell over inadequate climate protections at storage facilities.</div>
+<div class="ev hot" data-d="-0.1" style="left:74%;top:80.5%"><b>2024</b>Several fires occur in the scrapyard of Rhode Island Recycled Metals, raising community concern and pushback.</div>
+<div class="note" data-d="-.05" style="left:4%;top:86%"><h2>Fighting back</h2><p>Residents of Washington Park and South Providence have organized for years against what they describe as environmental racism and regulatory neglect: packing public hearings, filing lawsuits, running their own air monitoring and demanding enforcement.</p><p>The grassroots People’s Port Authority emerged to challenge backroom port governance and forced greater public scrutiny of ProvPort, the nonprofit that manages city-owned port land.</p></div>
+<div class="note" data-d="-.07" style="left:56%;top:94%"><p>The tides rise against bulkhead, roots push against fill, the Community stands up against indifference, as the edge of industry becomes also an edge of possibility.</p></div>
+</main>
+<div class="enterwrap"><a class="enter fadeLink" href="index.html">Enter the Commons · 2126 →</a></div>
+<script>
+(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=()=>innerWidth<=760;
+  const fade=document.getElementById('fade');requestAnimationFrame(()=>fade.classList.add('out'));
+  addEventListener('pageshow',()=>{fade.classList.remove('in');fade.classList.add('out')});
+  document.querySelectorAll('.fadeLink').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();try{sessionStorage.setItem('pc-from-archive','1')}catch(_){}fade.classList.remove('out');fade.classList.add('in');setTimeout(()=>{location.href=a.getAttribute('href')},still?0:750)}));
+  const P=[...document.querySelectorAll('[data-d]')].map(el=>({el,d:+el.dataset.d,base:0}));
+  const measure=()=>{const st=scrollY;P.forEach(p=>{p.el.style.transform='';const r=p.el.getBoundingClientRect();p.base=r.top+st+r.height/2})};
+  let raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(still||narrow())return;const mid=scrollY+innerHeight/2;P.forEach(p=>{p.el.style.transform=`translate3d(0,${((mid-p.base)*p.d).toFixed(1)}px,0)`})})};
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{measure();onScroll()});
+  addEventListener('load',()=>{measure();onScroll()});measure();
+})();
+</script>
+</body>
+</html>
