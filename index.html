@@ -2,8 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Port to Commons 2126</title>
+<style>
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, curious, a garden you wander and collect from
    IDEA: a cut-paper collage of the Port of Providence in 2126, built from Mai-Han's drone photos, site photos, planting plan and plant photos, after Chia Amisola's hypertext gardens
@@ -294,9 +298,137 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
 .toast{max-width:88vw;text-align:center;position:fixed;z-index:25;left:50%;top:18px;translate:-50% -20px;opacity:0;background:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 8px 30px #11255c2a;font-size:15px;transition:opacity .3s,translate .3s;pointer-events:none}
 .toast.show{opacity:1;translate:-50% 0}
 @media(max-width:600px){.bar{display:flex;justify-content:center;gap:8px}.bar .barspace{display:none}.bar .pill{font-size:13px;padding-left:16px;padding-right:16px;white-space:nowrap}.toast{top:auto;bottom:74px;font-size:13px}.hud{width:min(300px,78vw)}}
+
+/* being card: voice first, details folded */
+#beingCard .bimg{display:block;max-width:100%;max-height:160px;margin:10px auto 4px;filter:drop-shadow(0 4px 10px #11255c33)}
+.card details.more{border-top:1px solid #11255c1f;margin-top:10px}
+.card details.more>summary{cursor:pointer;list-style:none;padding:10px 0 8px;font:700 12px "Space Mono",monospace;letter-spacing:.04em;color:#5728a1;display:flex;align-items:center;gap:8px}
+.card details.more>summary::-webkit-details-marker{display:none}
+.card details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#5728a114;font-weight:700}
+.card details.more[open]>summary::before{content:"−"}
+.card .links{list-style:none;padding:0;margin:8px 0 6px;display:flex;flex-direction:column;gap:6px}
+.card .links a{font-size:13px;color:#11255c;text-decoration:underline;text-decoration-color:#da33d5;text-underline-offset:3px}
+.card .links a::after{content:" ↗"}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-size:12px;color:#5728a1;text-decoration:underline;cursor:pointer}
+#bDel{display:block;margin-top:12px}
+/* mission card: about the two beings */
+.mabout{margin:10px 0 4px}.mlab{font-size:11px;letter-spacing:.04em;color:#5d6690;margin:0 0 6px}
+.mabout details{background:#11255c08;border-radius:10px;padding:0 10px;margin:0 0 6px}
+.mabout details>summary{cursor:pointer;padding:8px 0;font-size:12px;color:#5728a1;letter-spacing:.03em}
+.mabout .bf{font-size:13px;line-height:1.5;margin:0 0 6px}.mabout .av{font-style:italic;font-size:13px;margin:0 0 6px}
+.mabout .links{margin-top:0}
+/* add your own artifact */
+#imgCard .placed{margin:6px 0 4px}
+.placebar{position:fixed;z-index:45;left:50%;top:14px;translate:-50% 0;display:flex;align-items:center;gap:12px;background:#da33d5;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;font-size:13px;box-shadow:0 0 0 2px #11255c,0 0 30px #da33d5aa;max-width:calc(100vw - 24px)}
+.placebar[hidden]{display:none}.placebar span{white-space:nowrap}.placebar .pill{color:#11255c;min-height:34px;padding:0 14px}
+body.placing #scene{cursor:crosshair}body.placing #nodes .node,body.placing .artp .node{pointer-events:none}
+body.placing .hud,body.placing .bar{opacity:.35;pointer-events:none}
+.artp{position:absolute;z-index:11;transform:translate(-50%,-50%);width:34px;height:34px}
+.artp.hasimg{height:auto}
+.artp img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 14px #11255c33)}
+.artp .node{left:50%;top:50%;color:#9ffcff}
+.artp.hasimg .node{top:50%}
+.artp.pending .node{color:#ff5df0}.artp.pending .node::before{animation:none;transform:scale(1.3)}
+/* field notes as a journal */
+.jintro{max-width:680px;font-size:13px;line-height:1.6;color:#b9c0dd;margin:0 0 18px}
+.journal{list-style:none;max-width:680px;margin:0;padding:0 0 0 18px;border-left:1px solid #da33d566}
+.journal li{position:relative;padding:16px 0 18px;border-top:1px dashed #9ffcff44;font-size:13.5px;line-height:1.65}
+.journal li::before{content:"";position:absolute;left:-22px;top:22px;width:7px;height:7px;background:#9ffcff;box-shadow:0 0 8px #9ffcff}
+.journal li.mission::before{background:#da33d5;box-shadow:0 0 8px #da33d5}.journal li.arrival::before{background:#d2e11f;box-shadow:0 0 8px #d2e11f}
+.journal .jh{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;letter-spacing:.04em;color:#9ffcff;margin-bottom:6px}
+.journal .jt{color:#d2e11f}.journal li.mission .jt{color:#ff8df5}
+.journal .jw{display:block;font-size:15px;margin-bottom:4px;color:#fff}
+.journal .jlat{display:block;font-style:italic;color:#b9c0dd;font-size:12px;margin:-2px 0 6px}
+.journal p{margin:0 0 6px}.journal q{font-style:italic}
+.journal .jimg{float:right;max-width:110px;max-height:110px;margin:0 0 8px 14px;filter:drop-shadow(0 0 8px #9ffcff66)}
+.journal .jsig{display:block;text-align:right;color:#b9c0dd;font-style:italic;font-size:12px;clear:both}
+.journal .jgo{font:inherit;font-size:11px;color:#9ffcff;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;letter-spacing:.04em}
+.journal .jempty{color:#b9c0dd;border-top:1px dashed #9ffcff44}
+.journal .jempty::before{display:none}
+
+/* pixel buttons: square, stepped corners, hard bevel, no blur */
+.pill,label.pill,.pill.primary,.forum .pill,.placebar .pill{border-radius:0!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:3px;
+  background:#f4f6ee;color:#11255c;font-family:"Space Mono",monospace;
+  box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset -3px -3px 0 #c3c9dc,inset 3px 3px 0 #fff!important;
+  transition:none!important;image-rendering:pixelated}
+.pill:hover{background:#fff}
+.pill.primary{background:#d2e11f;box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset -3px -3px 0 #9fab12,inset 3px 3px 0 #f3ff8a!important}
+.pill.primary:hover{background:#e4f238}
+.pill:active{translate:0 2px;box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset 3px 3px 0 #c3c9dc!important}
+.pill.primary:active{box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset 3px 3px 0 #9fab12!important}
+.placebar .pill{min-height:32px}
+.card .x{border-radius:0!important;border:0!important;background:#f4f6ee;color:#11255c;width:34px!important;height:34px!important;top:16px!important;right:16px!important;
+  box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset -3px -3px 0 #c3c9dc!important;font-family:"Space Mono",monospace;font-size:18px}
+.card .x:hover{background:#ffc6e8}
+.intro .go{border-radius:0!important;border:0!important;box-shadow:0 -3px 0 #d2e11f,0 3px 0 #d2e11f,-3px 0 0 #d2e11f,3px 0 0 #d2e11f!important}
+.intro .go:hover{background:#d2e11f;color:#000}
+
+#avBar{justify-self:start}
+body.flare #me.on{cursor:pointer;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px #ff5df0) drop-shadow(0 0 22px #da33d5)}
+@media(max-width:600px){.bar .pill{padding-left:10px!important;padding-right:10px!important;font-size:12px!important;margin:3px 2px}.bar{gap:4px!important}}
+
+.card textarea,.card input:not([type=checkbox]):not([type=file]){width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #11255c33;border-radius:14px;background:#fbfbfd;color:#11255c;margin-top:4px}
+
+/* ---------- pixel UI: cards, alerts, bubbles match the pixel buttons ---------- */
+.card{border-radius:0!important;box-shadow:0 -4px 0 #11255c,0 4px 0 #11255c,-4px 0 0 #11255c,4px 0 0 #11255c,inset -4px -4px 0 #e3e6f0!important;filter:drop-shadow(8px 8px 0 #11255c55);margin:4px}
+.card details.more>summary::before{border-radius:0}
+.card textarea,.card input:not([type=checkbox]):not([type=file]),#imgCard textarea,#imgCard input{border-radius:0!important;border:2px solid #11255c!important;background:#fbfbfd;box-shadow:inset 3px 3px 0 #e3e6f0}
+.card textarea:focus,.card input:focus{outline:none;border-color:#da33d5!important;box-shadow:inset 3px 3px 0 #ffc6e8}
+#beingCard .bv{border-radius:0!important;background:#eef0f7;box-shadow:inset 3px 0 0 #9ffcff}
+.mmethod{border-radius:0!important;border-left:0!important;background:#fbe6fa!important;box-shadow:0 -2px 0 #da33d5,0 2px 0 #da33d5,-2px 0 0 #da33d5,2px 0 0 #da33d5,inset 4px 0 0 #da33d5;margin:14px 2px!important}
+.mabout details{border-radius:0!important;background:#eef0f7!important;box-shadow:inset 0 0 0 2px #11255c22}
+.up{border-radius:0!important}
+#avs button{border-radius:0!important}
+.thumb{border-radius:0!important}
+/* flare alert: a pixel window with a title bar */
+.falert{border-radius:0!important;background:#5728a1!important;padding:0 20px 16px!important;box-shadow:0 -4px 0 #da33d5,0 4px 0 #da33d5,-4px 0 0 #da33d5,4px 0 0 #da33d5,inset 0 -4px 0 #3d1a78!important;filter:drop-shadow(8px 8px 0 #11255c)}
+.fa-k{margin:0 -20px 12px;padding:7px 14px;background:#da33d5;color:#fff!important;font-size:12px;letter-spacing:.1em;box-shadow:inset 0 -3px 0 #a3229f}
+.fa-k::after{content:" ▮";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+body.flare::after{box-shadow:inset 0 0 0 4px #da33d5,inset 0 0 0 8px #5728a166!important}
+/* toasts, placement bar */
+.toast{border-radius:0!important;background:#f4f6ee!important;color:#11255c;box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c!important;filter:drop-shadow(5px 5px 0 #11255c55)}
+.placebar{border-radius:0!important;box-shadow:0 -3px 0 #11255c,0 3px 0 #11255c,-3px 0 0 #11255c,3px 0 0 #11255c,inset 0 -3px 0 #a3229f!important;filter:drop-shadow(5px 5px 0 #11255c66)}
+/* hover voices, avatar speech, sense log */
+.vlog{border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#11255c!important;box-shadow:0 -2px 0 #9ffcff,0 2px 0 #9ffcff,-2px 0 0 #9ffcff,2px 0 0 #9ffcff!important}
+body.flare .vlog{box-shadow:0 -2px 0 #ff5df0,0 2px 0 #ff5df0,-2px 0 0 #ff5df0,2px 0 0 #ff5df0!important}
+.say{border-radius:0!important;box-shadow:0 -3px 0 #9ffcff,0 3px 0 #9ffcff,-3px 0 0 #9ffcff,3px 0 0 #9ffcff!important;filter:drop-shadow(5px 5px 0 #11255c66)}
+.hud{border-radius:0!important;background:#11255ccc!important;box-shadow:0 -2px 0 #9ffcff55,0 2px 0 #9ffcff55,-2px 0 0 #9ffcff55,2px 0 0 #9ffcff55}
+body.flare .hud{background:#5728a1!important;box-shadow:0 -3px 0 #da33d5,0 3px 0 #da33d5,-3px 0 0 #da33d5,3px 0 0 #da33d5!important}
+.fmeter{border-top:2px dotted #9ffcff55!important}
+
+/* sense log + hover descriptions as pixel windows with title bars */
+.hud{padding:0 10px 8px!important;background:#11255c!important;text-shadow:none!important;box-shadow:0 -3px 0 #9ffcff,0 3px 0 #9ffcff,-3px 0 0 #9ffcff,3px 0 0 #9ffcff!important;filter:drop-shadow(5px 5px 0 #0a1640aa);margin:3px}
+.hud .lh{display:block;margin:0 -10px 6px;padding:4px 10px;background:#9ffcff;color:#11255c;letter-spacing:.06em;box-shadow:inset 0 -3px 0 #5fc9d6}
+.fmeter{border-top:2px dotted #9ffcff66!important}
+body.flare .hud{background:#5728a1!important;box-shadow:0 -3px 0 #da33d5,0 3px 0 #da33d5,-3px 0 0 #da33d5,3px 0 0 #da33d5!important}
+body.flare .hud .lh{background:#da33d5;color:#fff;box-shadow:inset 0 -3px 0 #a3229f}
+.vlog{padding:0 11px 8px!important;filter:drop-shadow(5px 5px 0 #0a1640aa);margin:3px}
+.vlog b{margin:0 -11px 6px;padding:4px 11px;background:#9ffcff;color:#11255c!important;letter-spacing:.06em;box-shadow:inset 0 -3px 0 #5fc9d6}
+.vlog.faint b{background:#b9c0dd;box-shadow:inset 0 -3px 0 #8f97c4}
+body.flare .vlog b{background:#da33d5;color:#fff!important;box-shadow:inset 0 -3px 0 #a3229f}
+.hud .lh,.vlog b,.fa-k,#beingCard .bk,.journal .jh,.forum .fk,#mEv,.mmethod b,.card .note:first-of-type,.fsec,.mlab,.card details.more>summary,.mabout details>summary{font-family:"VT323",monospace!important;font-weight:400!important;letter-spacing:.02em!important}
+.card h2{font-family:"Space Mono",monospace!important;font-weight:700!important}
+body{-webkit-font-smoothing:none;font-smooth:never}
+.hud,.vlog,.say{font-size:12.5px!important}.hud .lh,.vlog b{font-size:11px}.fa-how{font-size:13px!important}
+.pill,label.pill,.card .x,.intro .go,.fa-t,.card h2,.journal .jw,.forum h2{font-family:"VT323","Space Mono",monospace!important}
+.card h2{font-weight:700!important}.pill.primary{font-weight:700}
+/* VT323 runs small: size the pixel parts up */
+.pill,label.pill{font-size:18px!important;font-weight:400!important;letter-spacing:.03em}
+.bar .pill{font-size:18px!important}
+.card h2{font-size:30px!important;font-weight:400!important;line-height:1}
+.fa-t{font-size:clamp(28px,3.6vw,38px)!important;font-weight:400!important}
+.hud .lh,.vlog b{font-size:15px!important;letter-spacing:.05em!important}
+.fa-k,#beingCard .bk,.journal .jh,.forum .fk,#mEv,.mmethod b,.fsec,.mlab{font-size:15px!important}
+.card details.more>summary,.mabout details>summary{font-size:16px!important}
+.journal .jw{font-size:21px}.forum h2{font-size:44px!important;font-weight:400}
+.intro .go{font-size:20px!important}
+.card .x{font-size:24px!important}
+@media(max-width:600px){.bar .pill{font-size:16px!important}}
+.aip{font-size:14px;line-height:1.6;margin:8px 0}
 </style>
 <nav class="bar" aria-label="Play and add to the port">
-  <span class="barspace" aria-hidden="true"></span>
+  <button class="pill" id="avBar">Avatar</button>
   <button class="pill primary" id="tapBtn">Tap into the Field</button>
   <button class="pill" id="forumBtn">Field Notes</button>
 </nav>
@@ -307,7 +439,7 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
   <ol class="howto">
     <li><b>Listen.</b> Each creature, plant and place you can listen to is marked with a small twinkling star. Most of the time the field is quiet: hover or tap a star and you’ll only catch static.</li>
     <li><b>Wait for a flare.</b> When the imbalance of the climate crisis is felt, in the land and in people’s lives, the field flares. For a short time you can hear everyone.</li>
-    <li><b>Connect two beings.</b> During a flare the stars turn magenta. Touch one star, then another. The flare asks how the two of you meet the moment together.</li>
+    <li><b>Connect two beings.</b> During a flare the stars turn magenta. Touch one star, then another, or touch your avatar to join in yourself. The flare asks how you meet the moment together.</li>
     <li><b>Make kin.</b> Send your answer into the field. Those two become kin you can always hear (their stars turn yellow), and your connection stays on the map for everyone.</li>
   </ol>
   <p class="note" id="gStat"></p>
@@ -315,22 +447,34 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
 </aside>
 <div class="toast" id="toast"></div>
 
+<aside class="card" id="artIntro" role="dialog" aria-labelledby="aiT">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h2 id="aiT">Add your own artifact</h2>
+  <p class="aip">An artifact is anything you would bring into the Commons of 2126. It could be a creature or a plant, a tool or a machine, a building, a ritual, a recipe, a song or a story.</p>
+  <p class="aip">You choose where it lives on the map, then give it a name, a voice and, if you like, a drawing. It becomes a star that everyone can listen to, learn from and connect with during a flare.</p>
+  <button class="pill primary" id="aiGo" style="margin-top:8px">Choose a spot on the map</button>
+</aside>
 <aside class="card" id="imgCard" role="dialog" aria-labelledby="imgT">
   <button class="x" data-close aria-label="Close">×</button>
-  <h2 id="imgT">Add your being or artifact</h2>
+  <h2 id="imgT">Add your own artifact</h2>
   <div class="note" id="shareNote">What would you add to the Commons?</div>
+  <p class="note placed">Your star is on the map. <button type="button" class="linkbtn" id="rePlace">Move it</button></p>
   <form id="imgForm">
+    <label class="fl" for="imgCap">What is it called?</label>
+    <input id="imgCap" maxlength="60" required>
+    <label class="fl" for="imgWhat">What is it?</label>
+    <input id="imgWhat" maxlength="80" placeholder="a creature, a plant, a machine, a ritual, a building…">
     <div class="up">
       <img class="thumb" id="imgPrev" alt="Preview of your drawing" hidden>
-      <label class="pill uplabel" id="upLabel">Bring your being or artifact into the field<input type="file" id="imgFile" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml" style="position:absolute;opacity:0;width:1px;height:1px"></label>
-      <p class="note" id="imgNote">Optional. PNG, GIF or WebP with a transparent background collages best.</p>
+      <label class="pill uplabel" id="upLabel">Add a drawing (optional)<input type="file" id="imgFile" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <p class="note" id="imgNote">Without a drawing it appears as a star. PNG, GIF or WebP with a transparent background collages best.</p>
     </div>
-    <label class="fl" for="imgCap">How should we greet you?</label>
-    <input id="imgCap" maxlength="60">
-    <label class="fl" for="imgPow">What’s your power?</label>
-    <input id="imgPow" maxlength="120">
-    <label class="fl" for="imgVoice">What did you want to say?</label>
-    <textarea id="imgVoice" maxlength="280" rows="3"></textarea>
+    <label class="fl" for="imgVoice">What does it say?</label>
+    <textarea id="imgVoice" maxlength="280" rows="2" placeholder="Its voice, in a sentence or two"></textarea>
+    <label class="fl" for="imgDesc">What should people know about it?</label>
+    <textarea id="imgDesc" maxlength="600" rows="3" placeholder="What it does, how it works, who it is for"></textarea>
+    <label class="fl" for="imgLink">A link to learn more (optional)</label>
+    <input id="imgLink" type="url" maxlength="300" placeholder="https://">
     <label class="fl" for="imgBy">Your name (for the field notes)</label>
     <input id="imgBy" maxlength="40" autocomplete="nickname">
     <label class="chk" id="avRow" hidden><input type="checkbox" id="imgAv"> Make this my avatar too</label>
@@ -338,6 +482,7 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
     <p class="note" id="formMsg" role="status"></p>
   </form>
 </aside>
+<div class="placebar" id="placebar" role="status" hidden><span>Tap the map to place your star.</span><button type="button" class="pill" id="placeCancel">Cancel</button></div>
 <aside class="card" id="missionCard" role="dialog" aria-labelledby="mT">
   <button class="x" data-close aria-label="Close">×</button>
   <div class="note" id="mEv">FLARE</div>
@@ -345,6 +490,7 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
   <p id="mFelt" class="mfelt"></p>
   <div class="mmethod"><b id="mM"></b><span id="mHow"></span></div>
   <p id="mQ" class="mq"></p>
+  <div class="mabout"><div class="mlab">Get to know them</div><div id="mAbout"></div></div>
   <form id="mForm">
     <label class="fl" for="mText">What do you make together?</label>
     <textarea id="mText" maxlength="400" rows="4" placeholder="Describe the system, practice or thing you invent. How does it work? Who does it serve?"></textarea>
@@ -359,25 +505,26 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
   <div class="bk" id="bK"></div>
   <h2 id="bT"></h2>
   <p class="bby" id="bBy2" hidden></p>
+  <img class="bimg" id="bImg" alt="" hidden>
   <p class="bv" id="bV"></p>
-  <p class="bf" id="bF"></p>
-  <h3 id="bSh">WHAT PEOPLE HAVE SHARED</h3>
-  <ul class="bl" id="bL"></ul>
-  <form id="bForm">
-    <label class="fl" for="bText" id="bAsk">What do you know about it? What can it do?</label>
-    <textarea id="bText" maxlength="400" rows="3"></textarea>
-    <input id="bBy" maxlength="40" placeholder="Your name (optional)" autocomplete="nickname">
-    <button class="pill" id="bGo">Share it</button>
-    <p class="note" id="bMsg" role="status"></p>
-  </form>
+  <details class="more" id="bMore"><summary>Learn more</summary><p class="bf" id="bF"></p><ul class="links" id="bLinks"></ul></details>
+  <details class="more" id="bNotes"><summary id="bSh">Shared notes from the field</summary>
+    <ul class="bl" id="bL"></ul>
+    <form id="bForm">
+      <label class="fl" for="bText" id="bAsk">What do you know about it? What can it do?</label>
+      <textarea id="bText" maxlength="400" rows="3"></textarea>
+      <input id="bBy" maxlength="40" placeholder="Your name (optional)" autocomplete="nickname">
+      <button class="pill" id="bGo">Add to the field notes</button>
+      <p class="note" id="bMsg" role="status"></p>
+    </form>
+  </details>
+  <button type="button" class="linkbtn" id="bDel" hidden>Remove my artifact</button>
 </aside>
 <section class="forum" id="forum" role="dialog" aria-labelledby="forumT" aria-modal="true">
-  <div class="fhead"><div><div class="fk">SENSE LOG 2126 · FIELD NOTES</div><h2 id="forumT">Field Notes</h2></div><button class="pill" data-closef>Back to the port</button></div>
-  <div class="factions"><button class="pill primary" id="fnTap">Tap into the Field</button><button class="pill" id="fnAdd">Add your being or artifact</button><button class="pill" id="fnAv">Choose your avatar</button><a class="pill fadeLink" href="history.html" style="text-decoration:none">Before the Commons: the history</a></div>
-  <div class="fsec">BEINGS WHO HAVE ARRIVED</div>
-  <div class="fgrid" id="fgrid"></div>
-  <div class="fsec">MISSIONS AND IDEAS FROM THE FIELD</div>
-  <div class="fideas" id="fideas"></div>
+  <div class="fhead"><div><div class="fk">SENSE LOG 2126</div><h2 id="forumT">Field Notes</h2></div><button class="pill" data-closef>Back to the port</button></div>
+  <div class="factions"><button class="pill primary" id="fnTap">Tap into the Field</button><button class="pill" id="fnAdd">Add your own artifact</button><button class="pill" id="fnAv">Choose your avatar</button><a class="pill fadeLink" href="history.html" style="text-decoration:none">Before the Commons: the history</a></div>
+  <p class="jintro">A shared log of the Commons. Every mission, artifact and note anyone adds is written here, newest first.</p>
+  <ol class="journal" id="journal" reversed></ol>
 </section>
 <aside class="card" id="avCard" role="dialog" aria-labelledby="avT">
   <button class="x" data-close aria-label="Close">×</button>
@@ -391,7 +538,7 @@ body.flare::after{content:"";position:fixed;inset:0;z-index:19;pointer-events:no
 <span class="mehalo" aria-hidden="true"></span><span class="mehalo" aria-hidden="true"></span>
 <div class="hud"><div class="log" id="log" aria-live="off"></div><div class="fmeter" id="fmeter" aria-live="polite"></div></div>
 <div id="nodes" aria-label="Beings you can listen to"></div>
-<div class="falert" id="falert" role="alert" hidden><div class="fa-k">⚡ FLARE ALERT</div><div class="fa-t" id="faT"></div><p class="fa-f" id="faF"></p><p class="fa-how">You can hear everyone now. Touch two stars to connect them before the flare fades.</p><button class="pill primary" id="faGo">Listen</button></div>
+<div class="falert" id="falert" role="alert" hidden><div class="fa-k">⚡ FLARE ALERT</div><div class="fa-t" id="faT"></div><p class="fa-f" id="faF"></p><p class="fa-how">You can hear everyone now. Touch two stars, or your avatar and a star, to connect them before the flare fades.</p><button class="pill primary" id="faGo">Listen</button></div>
 <svg class="kinlines" id="kinlines" aria-hidden="true"></svg>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -448,27 +595,49 @@ const local={sub(cb){cb(store.get('pc2-pieces',[]))},
   async upload(file){return await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(file)})}};
 const SUPA_URL='https://dylqdltjvbpsnfytixlf.supabase.co',SUPA_KEY='sb_publishable_gZuti-FlrLUi4IAh8uYFRA_fnovw1VR';
 function srcOf(p){return p.asset?('/_blob/'+encodeURIComponent(p.asset)):(typeof p.src==='string'&&(p.src.startsWith('data:image/')||p.src.startsWith(SUPA_URL+'/storage/v1/object/public/drawings/'))?p.src:'')}
-function render(){contrib.textContent='';pieces2.forEach(p=>{if(p.kind==='mission'||p.about)return;const el=document.createElement('div');el.className='mine';el.dataset.id=p.id;el.style.left=(+p.x||50)+'%';el.style.top=(+p.y||50)+'%';
+let pendPos=null,replacing=false;
+const safeUrl=u=>{try{const x=new URL(String(u));return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
+const artKey=p=>['art',String(p.cap||'an artifact'),String(p.what||''),p.id];
+function artEl(p,pending){const el=document.createElement('div');el.className='artp'+(pending?' pending':'');el.style.left=(+p.x)+'%';el.style.top=(+p.y)+'%';if(!pending)el.dataset.aid=p.id;
+  const src=!pending&&p.kind==='img'?srcOf(p):'';if(src){el.classList.add('hasimg');el.style.width=(+p.w||12)+'%';el.style.rotate=(+p.rot||0)+'deg';const im=document.createElement('img');im.src=src;im.alt=p.cap?String(p.cap):'A visitor’s artifact';el.appendChild(im)}
+  const b=document.createElement('button');b.type='button';b.className='node astar';b.setAttribute('aria-label',pending?'Your new star':String(p.cap||'an artifact'));if(!pending&&window.__FIELD&&window.__FIELD.isKin(String(p.cap||'')))b.classList.add('kin');el.appendChild(b);return el}
+function render(){contrib.textContent='';pieces2.forEach(p=>{if(p.star&&p.x!=null){contrib.appendChild(artEl(p));return}if(p.kind==='mission'||p.about)return;const el=document.createElement('div');el.className='mine';el.dataset.id=p.id;el.style.left=(+p.x||50)+'%';el.style.top=(+p.y||50)+'%';
   if(p.kind==='img'){el.style.width=(+p.w||14)+'%';el.style.rotate=(+p.rot||0)+'deg';const im=document.createElement('img');im.src=srcOf(p);im.alt=p.cap?String(p.cap):'An element added by a visitor';el.appendChild(im);
     if(p.cap){const l=document.createElement('span');l.className='lbl';l.textContent=String(p.cap);el.appendChild(l)}}
   else{el.classList.add('idea');el.style.rotate=(+p.rot||0)+'deg';el.textContent=String(p.text||'');if(p.name){const sm=document.createElement('small');sm.textContent='— '+String(p.name);el.appendChild(sm)}}
-  contrib.appendChild(el)});if(sel)showTools(sel);if(typeof renderForum==='function')renderForum();if(window.__fillBeing&&$('#beingCard').classList.contains('open'))window.__fillBeing()}
+  contrib.appendChild(el)});if(pendPos)contrib.appendChild(artEl(pendPos,true));if(sel)showTools(sel);if(typeof renderForum==='function')renderForum();if(window.__fillBeing&&$('#beingCard').classList.contains('open'))window.__fillBeing()}
 let mv=null;function hideMv(){if(mv){mv.remove();mv=null}}
 contrib.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.mine');if(!el)return;const p=pieces2.find(q=>q.id===el.dataset.id);if(!p||p.kind!=='img'||!(p.voice||p.power))return;hideMv();
   const b=document.createElement('div');b.className='vlog show';const n=document.createElement('b');n.textContent=String(p.cap||'a being').toUpperCase();b.appendChild(n);
   if(p.power){const pw=document.createElement('i');pw.className='lat';pw.textContent='power: '+String(p.power);b.appendChild(pw)}
   if(p.voice){const v=document.createElement('span');v.textContent=String(p.voice);b.appendChild(v)}document.body.appendChild(b);mv=b;
   const bw=b.offsetWidth,bh=b.offsetHeight;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,e.clientX+16))+'px';b.style.top=Math.max(8,Math.min(innerHeight-bh-70,e.clientY-bh-12))+'px'});
-contrib.addEventListener('pointerout',e=>{const el=e.target.closest('.mine');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))hideMv()});
+contrib.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.astar');const el=b&&b.closest('.artp');const p=el&&pieces2.find(q=>q.id===el.dataset.aid);if(!p)return;hideMv();
+  const d=document.createElement('div');d.className='vlog show';const n=document.createElement('b');n.textContent=String(p.cap||'an artifact').toUpperCase();d.appendChild(n);
+  if(p.what){const w=document.createElement('i');w.className='lat';w.textContent=String(p.what);d.appendChild(w)}if(p.voice){const v=document.createElement('span');v.textContent=String(p.voice);d.appendChild(v)}
+  const mo=document.createElement('i');mo.className='more';if(window.__FIELD&&window.__FIELD.flaring()){mo.textContent='click the star to connect';d.appendChild(mo)}document.body.appendChild(d);mv=d;
+  const bw=d.offsetWidth,bh=d.offsetHeight;d.style.left=Math.max(8,Math.min(innerWidth-bw-8,e.clientX+16))+'px';d.style.top=Math.max(8,Math.min(innerHeight-bh-70,e.clientY-bh-12))+'px'});
+contrib.addEventListener('click',e=>{const b=e.target.closest('.astar');const el=b&&b.closest('.artp');if(!el||!el.dataset.aid)return;const p=pieces2.find(q=>q.id===el.dataset.aid);if(!p)return;hideMv();
+  const F=window.__FIELD;if(F&&F.flaring()){F.link(artKey(p),el);return}if(window.__openBeing)window.__openBeing(artKey(p))});
+setInterval(()=>{const F=window.__FIELD;if(!F)return;contrib.querySelectorAll('.artp[data-aid]').forEach(el=>{const p=pieces2.find(q=>q.id===el.dataset.aid);const b=el.querySelector('.astar');if(p&&b)b.classList.toggle('kin',F.isKin(String(p.cap||'')))})},1500);
+contrib.addEventListener('pointerout',e=>{if(e.target.closest('.astar')){hideMv();return}const el=e.target.closest('.mine');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))hideMv()});
 addEventListener('scroll',hideMv,{passive:true});
-function renderForum(){if(!$('#forum').classList.contains('open'))return;const g=$('#fgrid'),ideas=$('#fideas');g.textContent='';ideas.textContent='';
-  const beings=pieces2.filter(p=>p.kind==='img'),notes=pieces2.filter(p=>p.kind!=='img');
-  if(!beings.length){const e=document.createElement('p');e.className='fempty';e.textContent='No one has arrived yet. Add your being or artifact, and it will appear here.';g.appendChild(e)}
-  beings.forEach(p=>{const c=document.createElement('article');c.className='fcard';const art=document.createElement('div');art.className='art';const im=document.createElement('img');im.src=srcOf(p);im.alt=p.cap?String(p.cap):'A drawing';art.appendChild(im);c.appendChild(art);
-    const n=document.createElement('b');n.textContent=String(p.cap||'unnamed');c.appendChild(n);if(p.power){const pw=document.createElement('span');pw.className='pw';pw.textContent='power: '+String(p.power);c.appendChild(pw)}
-    if(p.voice){const v=document.createElement('p');v.textContent='“'+String(p.voice)+'”';c.appendChild(v)}if(p.by){const by=document.createElement('div');by.className='by';by.textContent='brought by '+String(p.by);c.appendChild(by)}g.appendChild(c)});
-  if(!notes.length){const e=document.createElement('p');e.className='fempty';e.textContent='No missions yet. Tap into the Field, wait for a flare and connect two beings.';ideas.appendChild(e)}
-  notes.forEach(p=>{const d=document.createElement('div');if(p.about){const h=document.createElement('span');h.className='mhead about';h.textContent=('About the '+String(p.about)).toUpperCase();d.appendChild(h)}if(p.kind==='mission'&&p.a&&p.b){const h=document.createElement('span');h.className='mhead';h.textContent=(String(p.a.name)+' + '+String(p.b.name)+' · '+String(p.ev||'a flare')+(p.method?' · '+String(p.method):'')).toUpperCase();d.appendChild(h)}d.appendChild(document.createTextNode(String(p.text||'')));if(p.name){const sm=document.createElement('small');sm.textContent='— '+String(p.name);d.appendChild(sm)}ideas.appendChild(d)})}
+function goToArt(p){$('#forum').classList.remove('open');const el=contrib.querySelector(`.artp[data-aid="${CSS.escape(p.id)}"]`);if(!el)return;el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});setTimeout(()=>{if(window.__openBeing)window.__openBeing(artKey(p))},900)}
+function renderForum(){if(!$('#forum').classList.contains('open'))return;const J=$('#journal');J.textContent='';
+  const all=pieces2.map((p,i)=>({p,i})).sort((a,b)=>((+a.p.at||0)-(+b.p.at||0))||(a.i-b.i));
+  if(!all.length){const li=document.createElement('li');li.className='jempty';li.textContent='The log is empty. Tap into the Field, or add your own artifact, to write the first entry.';J.appendChild(li);return}
+  const z=n=>String(n).padStart(2,'0'),stamp=t=>{if(!t)return '2126';const d=new Date(+t);return `2126.${z(d.getMonth()+1)}.${z(d.getDate())} · ${z(d.getHours())}:${z(d.getMinutes())}`};
+  all.forEach(({p},n)=>{const li=document.createElement('li');const h=document.createElement('div');h.className='jh';const num=document.createElement('span');num.textContent='ENTRY '+String(n+1).padStart(3,'0');const ts=document.createElement('span');ts.textContent=stamp(p.at);const tg=document.createElement('span');tg.className='jt';h.append(num,ts,tg);li.appendChild(h);
+    const add=(tag,cls,txt)=>{if(!txt)return null;const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=String(txt);li.appendChild(e);return e};
+    let sig=p.by||p.name,pre='';
+    if(p.kind==='mission'&&p.a&&p.b){li.className='mission';tg.textContent=('mission · '+(p.ev||'a flare')+(p.method?' · '+p.method:'')).toUpperCase();{const jn=x=>x.you?String(p.by||'a visitor'):'the '+x.name;add('b','jw',up(jn(p.a))+' + '+jn(p.b))}add('p','',p.text)}
+    else if(p.about){li.className='note';tg.textContent=('note on the '+p.about).toUpperCase();add('p','',p.text)}
+    else if(p.star||p.kind==='img'){li.className='arrival';tg.textContent='ARTIFACT ARRIVED';pre='brought by ';const src=p.kind==='img'?srcOf(p):'';
+      if(src){const im=document.createElement('img');im.className='jimg';im.src=src;im.alt=p.cap?String(p.cap):'A drawing';li.appendChild(im)}
+      add('b','jw',p.cap||'unnamed');add('span','jlat',p.what||(p.power?'power: '+p.power:''));if(p.voice){const q=document.createElement('p'),qq=document.createElement('q');qq.textContent=String(p.voice);q.appendChild(qq);li.appendChild(q)}add('p','',p.desc);
+      if(p.star&&p.x!=null){const g=document.createElement('button');g.type='button';g.className='jgo';g.textContent='FIND ITS STAR ON THE MAP';g.onclick=()=>goToArt(p);li.appendChild(g)}}
+    else{li.className='note';tg.textContent='NOTE';add('p','',p.text);sig=p.name}
+    if(sig)add('span','jsig','— '+pre+sig);J.insertBefore(li,J.firstChild)})}
 $('#forumBtn').onclick=()=>{closeAll();$('#forum').classList.add('open');renderForum();$('#forum').scrollTop=0};
 document.addEventListener('click',e=>{if(e.target.closest('[data-closef]'))$('#forum').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#forum').classList.remove('open')});
@@ -509,18 +678,32 @@ async function useSupabase(){if(!window.supabase||!window.supabase.createClient)
 async function place(o){const c=center();o.x=+(c.x+(Math.random()*16-8)).toFixed(2);o.y=+(c.y+(Math.random()*4-2)).toFixed(2);o.rot=Math.round(Math.random()*10-5);o.at=Date.now();
   try{const id=await DB.add(o);markMine(id);if(DB.add===local.add){pieces2=store.get('pc2-pieces',[]);render()}toast('Placed in the port. Drag it anywhere.')}
   catch(e){console.error('save failed',e);throw e}}
-const openAdd=()=>{$('#forum').classList.remove('open');closeAll();$('#imgCard').classList.add('open')};$('#fnAdd').onclick=openAdd;
 let pending=null;
-function resetForm(){pending=null;['#imgCap','#imgPow','#imgVoice','#imgBy'].forEach(q=>$(q).value='');$('#imgAv').checked=false;$('#imgPrev').hidden=true;$('#avRow').hidden=true;$('#upLabel').firstChild.textContent='Bring your being or artifact into the field';$('#formMsg').textContent=''}
+function startPlacing(){$('#forum').classList.remove('open');replacing=true;closeAll();replacing=false;pendPos=null;render();document.body.classList.add('placing');$('#placebar').hidden=false;
+  const r=scene.getBoundingClientRect();if(r.top>innerHeight*.5)scene.scrollIntoView({behavior:'smooth',block:'start'})}
+function stopPlacing(){document.body.classList.remove('placing');$('#placebar').hidden=true}
+$('#fnAdd').onclick=()=>{$('#forum').classList.remove('open');closeAll();$('#artIntro').classList.add('open')};$('#aiGo').onclick=startPlacing;
+$('#placeCancel').onclick=e=>{e.stopPropagation();stopPlacing();pendPos=null;render()};
+document.addEventListener('click',e=>{if(!document.body.classList.contains('placing')||e.target.closest('#placebar'))return;e.preventDefault();e.stopPropagation();
+  const r=scene.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){toast('Tap on the map of the port to place your star.');return}
+  pendPos={x:+((e.clientX-r.left)/r.width*100).toFixed(2),y:+((e.clientY-r.top)/r.height*100).toFixed(2)};stopPlacing();render();
+  $('#formMsg').textContent='';$('#imgCard').classList.add('open');setTimeout(()=>$('#imgCap').focus({preventScroll:true}),300)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('placing')){stopPlacing();pendPos=null;render()}});
+$('#rePlace').onclick=()=>{replacing=true;$('#imgCard').classList.remove('open');replacing=false;pendPos=null;render();document.body.classList.add('placing');$('#placebar').hidden=false};
+new MutationObserver(()=>{if(!$('#imgCard').classList.contains('open')&&pendPos&&!replacing){pendPos=null;render()}}).observe($('#imgCard'),{attributes:true,attributeFilter:['class']});
+function resetForm(){pending=null;['#imgCap','#imgWhat','#imgVoice','#imgDesc','#imgLink','#imgBy'].forEach(q=>$(q).value='');$('#imgAv').checked=false;$('#imgPrev').hidden=true;$('#avRow').hidden=true;$('#upLabel').firstChild.textContent='Add a drawing (optional)';$('#formMsg').textContent=''}
 $('#imgFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>20*1024*1024){toast('Please use a file under 20 MB.');return}
   pending=f;$('#imgPrev').src=URL.createObjectURL(f);$('#imgPrev').hidden=false;$('#avRow').hidden=false;$('#upLabel').firstChild.textContent='Choose a different drawing'});
-$('#imgForm').addEventListener('submit',async e=>{e.preventDefault();const cap=$('#imgCap').value.trim(),power=$('#imgPow').value.trim(),voice=$('#imgVoice').value.trim(),by=$('#imgBy').value.trim();
-  if(!pending&&!voice&&!cap){$('#formMsg').textContent='Add a drawing, or write something to say.';return}
+$('#imgForm').addEventListener('submit',async e=>{e.preventDefault();const v=q=>$(q).value.trim();const cap=v('#imgCap'),what=v('#imgWhat'),voice=v('#imgVoice'),desc=v('#imgDesc'),rawLink=v('#imgLink'),link=safeUrl(rawLink),by=v('#imgBy');const msg=$('#formMsg');
+  if(!cap){msg.textContent='Give your artifact a name first.';return}
+  if(rawLink&&!link){msg.textContent='That link needs to start with https:// or http://';return}
+  if(!pendPos){msg.textContent='Your star is not on the map yet. Press “Move it” to place it.';return}
   const go=$('#imgGo');go.disabled=true;go.textContent=pending?'Uploading…':'Placing…';
-  try{if(pending){const up=await DB.upload(pending);const o={kind:'img',w:14,cap,power,voice,by};if(typeof up==='string')o.src=up;else o.asset=up.asset;await place(o);if($('#imgAv').checked&&typeof setAv==='function')setAv({id:'own',src:srcOf(o)})}
-      else await place({kind:'idea',text:voice||cap,name:by||cap,cap,power});
-    resetForm();closeAll()}
-  catch(err){console.error(err);const msg=String(err&&(err.message||err.error_description||err.error)||err);$('#formMsg').textContent=msg==='noassets'?'Only people invited to edit or contribute can upload here.':msg==='timeout'?'The shared port is taking too long to answer. Check your connection and try again.':'That did not save: '+msg.slice(0,160)}
+  const o={star:true,x:pendPos.x,y:pendPos.y,rot:0,cap,what,voice,desc,link,by,at:Date.now()};
+  try{if(pending){const up=await DB.upload(pending);o.kind='img';o.w=12;if(typeof up==='string')o.src=up;else o.asset=up.asset}else o.kind='idea';
+    const id=await DB.add(o);markMine(id);const useAv=pending&&$('#imgAv').checked;pendPos=null;if(DB.add===local.add)pieces2=store.get('pc2-pieces',[]);render();
+    if(useAv&&typeof setAv==='function')setAv({id:'own',src:srcOf(o)});resetForm();closeAll();toast('Your artifact is in the port. Find its star on the map.')}
+  catch(err){console.error(err);const m=String(err&&(err.message||err.error_description||err.error)||err);msg.textContent=m==='noassets'?'Only people invited to edit or contribute can upload here.':m==='timeout'?'The shared port is taking too long to answer. Check your connection and try again.':'That did not save: '+m.slice(0,160)}
   go.disabled=false;go.textContent='Place it in the port'});
 // drag, resize, remove
 let pd=null;
@@ -560,13 +743,13 @@ function arrive(id){const still=matchMedia('(prefers-reduced-motion:reduce)').ma
 function renderAvs(){$('#avs').innerHTML=AVS.map(a=>`<button data-av="${a.id}" aria-pressed="${!!avSel&&avSel.id===a.id}"><img src="${a.src}" alt="${esc(a.alt)}">${a.name}</button>`).join('')
   +(avSel&&avSel.id==='own'?`<button data-av="own" aria-pressed="true"><img src="${avSel.src}" alt="Your uploaded avatar">Yours</button>`:'')+`<button data-av="none" aria-pressed="${!avSel}"><span class="none">∅</span>No avatar</button>`}
 function openAv(){closeAll();renderAvs();$('#avCard').classList.add('open')}
-$('#fnAv').onclick=()=>{$('#forum').classList.remove('open');openAv()};$('#avCta').onclick=openAv;
+$('#fnAv').onclick=()=>{$('#forum').classList.remove('open');openAv()};$('#avCta').onclick=openAv;$('#avBar').onclick=openAv;
 $('#avs').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b||b.dataset.av==='own')return;setAv(b.dataset.av==='none'?null:{id:b.dataset.av})});
 $('#avFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{setAv({id:'own',src:fr.result});$('#avMsg').textContent=store.get('pc-av',null)?'Saved on this browser.':'Too big to remember after a reload, but it works for now.'};fr.readAsDataURL(f);e.target.value=''});
 function moveMe(){if(!mePos)return;const w=me.offsetWidth||80,h=me.offsetHeight||120;me.style.bottom='auto';me.style.left=Math.max(4,Math.min(innerWidth-w-4,mePos.x*innerWidth))+'px';me.style.top=Math.max(4,Math.min(innerHeight-h-4,mePos.y*innerHeight))+'px'}
 me.addEventListener('pointerdown',e=>{const b=me.getBoundingClientRect();hideSay();meDrag={dx:e.clientX-b.left,dy:e.clientY-b.top,x0:e.clientX,y0:e.clientY};me.classList.add('drag');me.setPointerCapture(e.pointerId);e.preventDefault()});
 me.addEventListener('pointermove',e=>{if(!meDrag)return;mePos={x:(e.clientX-meDrag.dx)/innerWidth,y:(e.clientY-meDrag.dy)/innerHeight};moveMe()});
-me.addEventListener('pointerup',e=>{if(!meDrag)return;const tap=Math.hypot(e.clientX-meDrag.x0,e.clientY-meDrag.y0)<5;meDrag=null;me.classList.remove('drag');if(tap){say(me.dataset.av,helloN++)}else store.set('pc-avpos',mePos)});
+me.addEventListener('pointerup',e=>{if(!meDrag)return;const tap=Math.hypot(e.clientX-meDrag.x0,e.clientY-meDrag.y0)<5;meDrag=null;me.classList.remove('drag');if(tap){if(window.__FIELD&&window.__FIELD.flaring()){window.__FIELD.link(['you','you',''],me);return}say(me.dataset.av,helloN++)}else store.set('pc-avpos',mePos)});
 me.title='Drag me anywhere, or tap to say hi';
 
 
@@ -582,7 +765,7 @@ me.title='Drag me anywhere, or tap to say hi';
   [0.66,'SENSE LOG 2126 · ENTRY 07','<b>TIDE LINE</b>','from the days before of disconnection'],
   [0.8,'SENSE LOG 2126 · ENTRY 07','<b>THE BAY</b>','lot of visitors passing through today']];
   const el=$('#log');let cur=-1,typing=0;
-  function show(i){if(i===cur)return;cur=i;const [,a,b,c]=LOG[i];clearInterval(typing);const plain=c;let k=0;el.innerHTML=`${a}<br>${b}<br><span id="lt"></span><span class="cur"></span>`;const lt=$('#lt');
+  function show(i){if(i===cur)return;cur=i;const [,a,b,c]=LOG[i];clearInterval(typing);const plain=c;let k=0;el.innerHTML=`<span class="lh">${a}</span>${b}<br><span id="lt"></span><span class="cur"></span>`;const lt=$('#lt');
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){lt.textContent=plain;return}typing=setInterval(()=>{lt.textContent=plain.slice(0,++k);if(k>=plain.length)clearInterval(typing)},28)}
   const upd=()=>{const r=scene.getBoundingClientRect(),f=(innerHeight*.5-r.top)/r.height;show(f<0?0:f<.32?1:f<.62?2:f<.72?3:4)};addEventListener('scroll',upd,{passive:true});upd()}
 
@@ -622,12 +805,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const COLS
   figure:["Shh. I’m listening to the eels. They’re telling me what’s next."]};
   const kindOf=el=>{if(el.closest('.whalebox'))return['whale','humpback whale','Megaptera novaeangliae'];if(el.closest('.school'))return['fish','alewife','Alosa pseudoharengus'];if(el.closest('.eel'))return['eel','American eel','Anguilla rostrata'];const src=(el.getAttribute('src')||'');
     if(/^[pq]\d/.test(src))return null;if(src.startsWith('u_gold'))return['oyster','Atlantic ribbed mussel','Geukensia demissa'];if(src.startsWith('k_seals'))return['seal','harbor seals','Phoca vitulina'];if(src.startsWith('k_bass'))return['bass','Atlantic striped bass','Morone saxatilis'];if(src.startsWith('k_menhaden'))return['menhaden','Atlantic menhaden','Brevoortia tyrannus'];if(src.startsWith('k_oyster'))return['eoyster','eastern oyster','Crassostrea virginica'];if(src.startsWith('k_quahog'))return['quahog','quahog','Mercenaria mercenaria'];if(src.startsWith('k_redoak'))return['tree','northern red oak','Quercus rubra'];if(src.startsWith('k_pinoak'))return['tree','pin oak','Quercus palustris'];if(src.startsWith('k_fleabane'))return['weed','annual fleabane','Erigeron annuus'];if(src.startsWith('k_fireweed'))return['weed','fireweed','Erechtites hieracifolius'];if(src.startsWith('u_star'))return['star','Forbes sea star','Asterias forbesi'];
-    if(src.startsWith('c_pilings')||src.startsWith('c_posts'))return['pilings','old pilings'];if(src.startsWith('d_tank1'))return['digester','digester tank','food scraps → biogas + compost · formerly oil'];if(src.startsWith('d_tank2'))return['biofuel','biofuel tank','fryer oil → biodiesel · formerly oil'];if(src.startsWith('c_tank'))return['tank','old tank'];if(src.startsWith('d_center'))return['center','Port Community Center','a shared roof · what should it become?'];if(src.startsWith('d_openpav'))return['pavilion','Outdoor Pavilion','open to the weather · what should it become?'];if(src.startsWith('d_ferry'))return['ferry','the ferry','runs on sun, sail, tide and leftover oil'];if(src.startsWith('c_digger'))return['digger','excavator'];
+    if(src.startsWith('c_pilings')||src.startsWith('c_posts'))return['pilings','old pilings'];if(src.startsWith('d_tank1'))return['digester','old tank'];if(src.startsWith('d_tank2'))return['biofuel','old tank'];if(src.startsWith('c_tank'))return['tank','old tank'];if(src.startsWith('d_center'))return['center','Port Community Center'];if(src.startsWith('d_openpav'))return['pavilion','Outdoor Pavilion','open to the weather · what should it become?'];if(src.startsWith('d_ferry'))return['ferry','the ferry','runs on sun, sail, tide and leftover oil'];if(src.startsWith('c_digger'))return['digger','excavator'];
     if(src.startsWith('w_phragmites'))return['phragmites','phragmites','Phragmites australis'];if(src.startsWith('c_marsh'))return['plant','the salt marsh','cordgrass, sea lavender, glasswort and kin'];if(src.startsWith('u_figure'))return['figure','a neighbor','Homo sapiens'];return null};
   let vb=null,vt,vtype,cur=null;const hideV=()=>{clearTimeout(vt);clearInterval(vtype);if(vb){vb.classList.remove('show');const e=vb;setTimeout(()=>e.remove(),300);vb=null}cur=null};
   const place=(b,x,y)=>{const bw=b.offsetWidth,bh=b.offsetHeight;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,x+16))+'px';b.style.top=Math.max(8,Math.min(innerHeight-bh-70,y-bh-12))+'px'};
   const speak=(el,x,y)=>{const k=kindOf(el);if(!k)return;if(cur===el&&vb)return;hideV();cur=el;const lines=V[k[0]],heard=typeof FIELD==='undefined'||FIELD.hears(k[1]);let t=lines[Math.random()*lines.length|0];if(!heard)t=FIELD.garble(t);
-    const b=document.createElement('div');b.className='vlog';b.setAttribute('role','status');const who=document.createElement('b');who.textContent=k[1].toUpperCase();const lat=document.createElement('i');lat.className='lat';lat.textContent=k[2]||'';const tx=document.createElement('span');const cu=document.createElement('span');cu.className='cur';b.append(who);if(k[2])b.append(lat);b.append(tx,cu);{const mo=document.createElement('i');mo.className='more';mo.textContent=(typeof FIELD!=='undefined'&&FIELD.flaring())?'click the star to connect':'click the star to learn more';b.append(mo)}if(!heard){b.classList.add('faint');const h=document.createElement('i');h.className='hint';h.textContent=document.body.classList.contains('listening')?'too faint to hear. wait for a flare.':'too faint to hear. tap into the field to start listening.';b.append(h)}document.body.appendChild(b);
+    const b=document.createElement('div');b.className='vlog';b.setAttribute('role','status');const who=document.createElement('b');who.textContent=k[1].toUpperCase();const lat=document.createElement('i');lat.className='lat';lat.textContent=k[2]||'';const tx=document.createElement('span');const cu=document.createElement('span');cu.className='cur';b.append(who);if(k[2])b.append(lat);b.append(tx,cu);{const mo=document.createElement('i');mo.className='more';if(typeof FIELD!=='undefined'&&FIELD.flaring()){mo.textContent='click the star to connect';b.append(mo)}}if(!heard)b.classList.add('faint');document.body.appendChild(b);
     if(x==null){const r=el.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height*.3}tx.textContent=t;place(b,x,y);tx.textContent='';vb=b;requestAnimationFrame(()=>b.classList.add('show'));
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)tx.textContent=t;else{let n=0;vtype=setInterval(()=>{tx.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(vtype)},22)}};
   document.querySelectorAll('.whalebox,.school,.eel').forEach(e=>{e.style.pointerEvents='auto';e.classList.add('being')});scene.querySelectorAll('img.it').forEach(e=>{if(kindOf(e))e.classList.add('being')});
@@ -658,20 +841,66 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let last=0;const COLS
       n.b.style.transform=`translate(${Math.round(cx+lx*Math.cos(rot)-ly*Math.sin(rot))}px,${Math.round(cy+lx*Math.sin(rot)+ly*Math.cos(rot))}px)`;n.b.classList.remove('off');
       if(upd&&typeof FIELD!=='undefined')n.b.classList.toggle('kin',FIELD.isKin(n.k[1]))}
     requestAnimationFrame(nodeFrame)};requestAnimationFrame(nodeFrame);
-  const FACTS={"phragmites":"Common reed. A non-native strain of Phragmites australis has spread through New England marshes, crowding out cordgrass where runoff, fill and disturbance have changed the shore. It also takes up nitrogen and heavy metals and holds sediment, which is why some ecologists now ask how to live with it instead of only fighting it.","the salt marsh":"A salt marsh is a community, not one plant. Smooth cordgrass (Spartina alterniflora) holds the low marsh that floods twice a day; saltmeadow cordgrass (Spartina patens) and black grass grow higher up; sea lavender, glasswort, marsh elder and seaside goldenrod fill the upper edges. Marshes trap sediment, filter runoff and soften storm surges, and they need room to move inland as the sea rises.","Port Community Center":"In the 2126 design, the Port Community Center sits between the meadow and the waterfront path, next to the Outdoor Pavilion. It doesn’t have a fixed program yet. What it becomes is up to the people who use it.","Outdoor Pavilion":"A long, open-sided roof beside the Port Community Center, leading down toward the ferry landing. Open to everyone and to the weather. What it holds is up to the people who gather there.","humpback whale": "Humpbacks feed in the Gulf of Maine and pass along southern New England in spring and fall. Their songs can travel for miles underwater.", "alewife": "A river herring. Each spring alewives swim from the ocean up Narragansett Bay’s rivers to spawn in fresh water; the young grow up in the estuary until fall. They feed osprey, seals, striped bass and whales.", "American eel": "Every American eel is born in the Sargasso Sea. Larvae drift to the coast, grow in rivers and marshes for years, then return to the Sargasso once to spawn. Eels appear to use Earth’s magnetic field to find their way.", "eelgrass": "An underwater flowering plant. Eelgrass meadows are nurseries for fish, crabs and shellfish, hold sediment in place and take up excess nitrogen. In the upper bay they are dying back from warmer water and algae blooms.", "smooth cordgrass": "The plant of the low marsh, flooded by the tide twice a day. It traps sediment and slowly builds marsh up as the sea rises, and pushes salt out through its leaves.", "saltmeadow cordgrass": "Grows in the high marsh, flooded only by the highest tides. Its thin stems fall over into soft swirls, or cowlicks.", "sea lavender": "A high-marsh plant with sprays of tiny lavender flowers in late summer.", "glasswort": "A salt-loving succulent of the high marsh that turns red in fall. It is edible and tastes salty.", "marsh elder": "A shrub at the upper edge of the marsh, where marsh meets upland. As the sea rises, the marsh needs room to move into this zone.", "seaside goldenrod": "A thick-leaved goldenrod of dunes and marsh edges. Its fall flowers feed migrating monarch butterflies.", "black grass": "A rush of the high marsh, with dark seed heads that give it its name.", "switchgrass": "A tall native grass of the marsh’s upland edge. Its deep roots hold soil and soak up water.", "northern bayberry": "A coastal shrub whose waxy berries feed migrating birds through the winter.", "Atlantic ribbed mussel": "Ribbed mussels live half-buried among cordgrass roots, holding on with byssal threads. They filter the water, fertilize the cordgrass and help hold the marsh edge against erosion.", "Forbes sea star": "The common sea star of Narragansett Bay. It pries open mussels, clams and oysters to eat them.", "old pilings": "Wooden posts left from the wharves. Through the 1800s and early 1900s the coves along Allens Avenue were filled in and hardened for shipping.", "old tank": "The Allens Avenue corridor has long stored fuel. Soil and groundwater along it carry petroleum hydrocarbons and other industrial contaminants.", "excavator": "Scrap processors along Allens Avenue shred, torch and pile metal on open ground. Scrap metal has been one of Providence’s main exports, with tens of thousands of tons shipped every month.", "a neighbor": "About 25,000 people live in zip code 02905, which includes the Port. Residents have organized for years against pollution and for access to the water, through groups like the People’s Port Authority, DARE and the Southside Community Land Trust.", "harbor seals": "Harbor seals visit Narragansett Bay from about November to April, hauling out on rocks at low tide.", "Atlantic striped bass": "Striped bass spawn in fresh water and live in salt water. A top predator of the bay and part of its fishing economy.", "Atlantic menhaden": "Menhaden filter plankton out of the water and are food for striped bass, bluefish, birds and whales.", "eastern oyster": "Oyster beds are habitat for fish, crabs, mussels and barnacles, and a single oyster filters large amounts of water each day.", "quahog": "A hard-shelled clam that filters water and takes up pollutants. Its purple shell edge has been made into wampum by the Narragansett and other coastal peoples.", "northern red oak": "One of the Providence street trees best at catching stormwater before it runs into the river. Lower South Providence has only about 14% tree canopy.", "pin oak": "An oak that tolerates wet soils, and one of the Providence trees best at reducing stormwater runoff.", "annual fleabane": "A pioneer plant of disturbed ground. It grows out of cracks in asphalt along Allens Avenue.", "fireweed": "A pioneer plant that moves quickly into burned and disturbed ground.", "digester tank": "In anaerobic digestion, microbes break down food scraps without oxygen, making biogas for cooking and heat and a rich leftover that becomes fertilizer.", "biofuel tank": "Used cooking oil can be turned into biodiesel, which can run boats and generators.", "the ferry": "Allens Avenue once had a passenger port: from 1913 to 1934 the Fabre Line brought about 84,000 immigrants to Providence, many from Portugal and Italy."};
+  const FACTS={"phragmites":"Common reed. A non-native strain of Phragmites australis has spread through New England marshes, crowding out cordgrass where runoff, fill and disturbance have changed the shore. It also takes up nitrogen and heavy metals and holds sediment, which is why some ecologists now ask how to live with it instead of only fighting it.","the salt marsh":"A salt marsh is a community, not one plant. Smooth cordgrass (Spartina alterniflora) holds the low marsh that floods twice a day; saltmeadow cordgrass (Spartina patens) and black grass grow higher up; sea lavender, glasswort, marsh elder and seaside goldenrod fill the upper edges. Marshes trap sediment, filter runoff and soften storm surges, and they need room to move inland as the sea rises.","Port Community Center":"An outdoor space.","Outdoor Pavilion":"A long, open-sided roof beside the Port Community Center, leading down toward the ferry landing. Open to everyone and to the weather. What it holds is up to the people who gather there.","humpback whale": "Humpbacks feed in the Gulf of Maine and pass along southern New England in spring and fall. Their songs can travel for miles underwater.", "alewife": "A river herring. Each spring alewives swim from the ocean up Narragansett Bay’s rivers to spawn in fresh water; the young grow up in the estuary until fall. They feed osprey, seals, striped bass and whales.", "American eel": "Every American eel is born in the Sargasso Sea. Larvae drift to the coast, grow in rivers and marshes for years, then return to the Sargasso once to spawn. Eels appear to use Earth’s magnetic field to find their way.", "eelgrass": "An underwater flowering plant. Eelgrass meadows are nurseries for fish, crabs and shellfish, hold sediment in place and take up excess nitrogen. In the upper bay they are dying back from warmer water and algae blooms.", "smooth cordgrass": "The plant of the low marsh, flooded by the tide twice a day. It traps sediment and slowly builds marsh up as the sea rises, and pushes salt out through its leaves.", "saltmeadow cordgrass": "Grows in the high marsh, flooded only by the highest tides. Its thin stems fall over into soft swirls, or cowlicks.", "sea lavender": "A high-marsh plant with sprays of tiny lavender flowers in late summer.", "glasswort": "A salt-loving succulent of the high marsh that turns red in fall. It is edible and tastes salty.", "marsh elder": "A shrub at the upper edge of the marsh, where marsh meets upland. As the sea rises, the marsh needs room to move into this zone.", "seaside goldenrod": "A thick-leaved goldenrod of dunes and marsh edges. Its fall flowers feed migrating monarch butterflies.", "black grass": "A rush of the high marsh, with dark seed heads that give it its name.", "switchgrass": "A tall native grass of the marsh’s upland edge. Its deep roots hold soil and soak up water.", "northern bayberry": "A coastal shrub whose waxy berries feed migrating birds through the winter.", "Atlantic ribbed mussel": "Ribbed mussels live half-buried among cordgrass roots, holding on with byssal threads. They filter the water, fertilize the cordgrass and help hold the marsh edge against erosion.", "Forbes sea star": "The common sea star of Narragansett Bay. It pries open mussels, clams and oysters to eat them.", "old pilings": "Wooden posts left from the wharves. Through the 1800s and early 1900s the coves along Allens Avenue were filled in and hardened for shipping.", "old tank": "An old tank that could be adapted and reused.", "excavator": "Scrap processors along Allens Avenue shred, torch and pile metal on open ground. Scrap metal has been one of Providence’s main exports, with tens of thousands of tons shipped every month.", "a neighbor": "About 25,000 people live in zip code 02905, which includes the Port. Residents have organized for years against pollution and for access to the water, through groups like the People’s Port Authority, DARE and the Southside Community Land Trust.", "harbor seals": "Harbor seals visit Narragansett Bay from about November to April, hauling out on rocks at low tide.", "Atlantic striped bass": "Striped bass spawn in fresh water and live in salt water. A top predator of the bay and part of its fishing economy.", "Atlantic menhaden": "Menhaden filter plankton out of the water and are food for striped bass, bluefish, birds and whales.", "eastern oyster": "Oyster beds are habitat for fish, crabs, mussels and barnacles, and a single oyster filters large amounts of water each day.", "quahog": "A hard-shelled clam that filters water and takes up pollutants. Its purple shell edge has been made into wampum by the Narragansett and other coastal peoples.", "northern red oak": "One of the Providence street trees best at catching stormwater before it runs into the river. Lower South Providence has only about 14% tree canopy.", "pin oak": "An oak that tolerates wet soils, and one of the Providence trees best at reducing stormwater runoff.", "annual fleabane": "A pioneer plant of disturbed ground. It grows out of cracks in asphalt along Allens Avenue.", "fireweed": "A pioneer plant that moves quickly into burned and disturbed ground.", "digester tank": "In anaerobic digestion, microbes break down food scraps without oxygen, making biogas for cooking and heat and a rich leftover that becomes fertilizer.", "biofuel tank": "Used cooking oil can be turned into biodiesel, which can run boats and generators.", "the ferry": "Allens Avenue once had a passenger port: from 1913 to 1934 the Fabre Line brought about 84,000 immigrants to Providence, many from Portugal and Italy."};
+  const W=t=>'https://en.wikipedia.org/wiki/'+t,SAVEBAY=['Save The Bay (Narragansett Bay)','https://www.savebay.org'],NBEP=['Narragansett Bay Estuary Program','https://www.nbep.org'];
+  const LINKS={
+    'phragmites':[['Common reed (Wikipedia)',W('Phragmites_australis')],NBEP],
+    'the salt marsh':[['Salt marsh (Wikipedia)',W('Salt_marsh')],['Smooth cordgrass (Wikipedia)',W('Sporobolus_alterniflorus')],SAVEBAY],
+    'humpback whale':[['Humpback whale (Wikipedia)',W('Humpback_whale')]],
+    'alewife':[['Alewife (Wikipedia)',W('Alewife_(fish)')],SAVEBAY],
+    'American eel':[['American eel (Wikipedia)',W('American_eel')]],
+    'Atlantic ribbed mussel':[['Ribbed mussel (Wikipedia)',W('Geukensia_demissa')],NBEP],
+    'Forbes sea star':[['Forbes sea star (Wikipedia)',W('Asterias_forbesi')]],
+    'harbor seals':[['Harbor seal (Wikipedia)',W('Harbor_seal')],SAVEBAY],
+    'Atlantic striped bass':[['Striped bass (Wikipedia)',W('Striped_bass')]],
+    'Atlantic menhaden':[['Atlantic menhaden (Wikipedia)',W('Atlantic_menhaden')]],
+    'eastern oyster':[['Eastern oyster (Wikipedia)',W('Eastern_oyster')],SAVEBAY],
+    'quahog':[['Quahog (Wikipedia)',W('Mercenaria_mercenaria')],['Wampum (Wikipedia)',W('Wampum')]],
+    'northern red oak':[['Northern red oak (Wikipedia)',W('Quercus_rubra')],['Urban heat island (Wikipedia)',W('Urban_heat_island')]],
+    'pin oak':[['Pin oak (Wikipedia)',W('Quercus_palustris')],['Urban heat island (Wikipedia)',W('Urban_heat_island')]],
+    'annual fleabane':[['Annual fleabane (Wikipedia)',W('Erigeron_annuus')]],
+    'fireweed':[['American burnweed (Wikipedia)',W('Erechtites_hieracifolius')]],
+    'digester tank':[['Anaerobic digestion (Wikipedia)',W('Anaerobic_digestion')],['Compost (Wikipedia)',W('Compost')]],
+    'biofuel tank':[['Biodiesel (Wikipedia)',W('Biodiesel')],['Waste vegetable oil (Wikipedia)',W('Waste_vegetable_oil')]],
+    'the ferry':[['Electric boat (Wikipedia)',W('Electric_boat')],['Tidal power (Wikipedia)',W('Tidal_power')]],
+    'old pilings':[['Living shoreline (Wikipedia)',W('Living_shoreline')]],
+    'old tank':[['Adaptive reuse (Wikipedia)',W('Adaptive_reuse')],['Brownfield land (Wikipedia)',W('Brownfield_land')]],
+    'excavator':[['Environmental remediation (Wikipedia)',W('Environmental_remediation')]],
+    'a neighbor':[['Environmental justice (Wikipedia)',W('Environmental_justice')]],
+    'Port Community Center':[['Community land trust (Wikipedia)',W('Community_land_trust')],['Southside Community Land Trust (Providence)','https://www.southsideclt.org']],
+    'Outdoor Pavilion':[['The commons (Wikipedia)',W('Commons')],['Southside Community Land Trust (Providence)','https://www.southsideclt.org']]};
+
+  const fillLinks=(ul,links)=>{ul.textContent='';links.forEach(([t,u])=>{const li=document.createElement('li'),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;li.appendChild(a);ul.appendChild(li)});ul.hidden=!links.length};
   let bCur=null;
   function fillBeing(){if(!bCur)return;const k=bCur,name=k[1],L=$('#bL');L.textContent='';
     const rows=pieces2.filter(p=>(p.kind==='mission'&&p.a&&p.b&&(p.a.name===name||p.b.name===name))||(p.kind==='idea'&&p.about===name));
+    $('#bSh').textContent='Shared notes from the field'+(rows.length?' ('+rows.length+')':'');
     if(!rows.length){const li=document.createElement('li');li.textContent=(k[0]==='center'||k[0]==='pavilion')?'Nothing yet. Be the first to imagine what it could become.':'Nothing yet. Be the first to share what you know.';L.appendChild(li)}
     rows.slice().reverse().forEach(p=>{const li=document.createElement('li');li.textContent=String(p.text||'');const sm=document.createElement('small');
-      sm.textContent=p.kind==='mission'?('with the '+(p.a.name===name?p.b.name:p.a.name)+' during '+String(p.ev||'a flare').toLowerCase()+(p.by?' · '+p.by:'')):(p.name?'— '+p.name:'');li.appendChild(sm);L.appendChild(li)})}
+      sm.textContent=p.kind==='mission'?('with '+((o=>o.you?String(p.by||'a visitor'):'the '+o.name)(p.a.name===name?p.b:p.a))+' during '+String(p.ev||'a flare').toLowerCase()+(p.by?' · '+p.by:'')):(p.name?'— '+p.name:'');li.appendChild(sm);L.appendChild(li)})}
   const ARTIFACT_BY={'phragmites':'Sadie Rose'};
-  function openBeing(k){if(!k)return;bCur=k;const heard=typeof FIELD==='undefined'||FIELD.hears(k[1]);const lines=V[k[0]]||[];
+  const kindByName=name=>{const n=NL.find(x=>x.k[1]===name);return n?n.k[0]:null};
+  function openBeing(k){if(!k)return;bCur=k;const art=k[0]==='art'?pieces2.find(q=>q.id===k[3]):null;if(k[0]==='art'&&!art)return;
+    const heard=!!art||typeof FIELD==='undefined'||FIELD.hears(k[1]);const lines=art?(art.voice?[String(art.voice)]:[]):(V[k[0]]||[]);
     $('#bK').textContent=(k[2]||'').toUpperCase();$('#bT').textContent=k[1].replace(/^./,c=>c.toUpperCase());
-    $('#bV').textContent=heard&&lines.length?'“'+lines[Math.random()*lines.length|0]+'”':'Its voice is too faint to hear. Tap into the Field and wait for a flare, or make it your kin.';
-    $('#bF').textContent=FACTS[k[1]]||'';{const by=ARTIFACT_BY[k[1]];$('#bBy2').hidden=!by;$('#bBy2').textContent=by?'An artifact submitted by '+by+', from the class worldbuilding workshop':''}$('#bAsk').textContent=(k[0]==='center'||k[0]==='pavilion')?`What could the ${k[1]} do or become? Who is it for?`:`What do you know about the ${k[1]}? What can it do?`;$('#bMsg').textContent='';
-    fillBeing();closeAll();$('#beingCard').classList.add('open')}
-  window.__fillBeing=fillBeing;
+    const by=art?'An artifact added by '+(art.by?String(art.by):'a visitor'):(ARTIFACT_BY[k[1]]?'An artifact submitted by '+ARTIFACT_BY[k[1]]+', from the class worldbuilding workshop':'');$('#bBy2').hidden=!by;$('#bBy2').textContent=by;
+    const src=art&&art.kind==='img'?srcOf(art):'';$('#bImg').hidden=!src;if(src){$('#bImg').src=src;$('#bImg').alt=k[1]}else $('#bImg').removeAttribute('src');
+    const vt=heard?(lines.length?'“'+lines[Math.random()*lines.length|0]+'”':''):'Its voice is too faint to hear. Tap into the Field and wait for a flare to speak with it to make it kin.';$('#bV').textContent=vt;$('#bV').hidden=!vt;
+    const fact=art?String(art.desc||''):(FACTS[k[1]]||''),ln=art?(safeUrl(art.link||'')?[['Learn more',safeUrl(art.link)]]:[]):(LINKS[k[1]]||[]);
+    $('#bF').textContent=fact;$('#bF').hidden=!fact;fillLinks($('#bLinks'),ln);$('#bMore').hidden=!(fact||ln.length);$('#bMore').open=false;$('#bMore summary').textContent=art?'Learn more':'Learn more about the '+k[1];
+    $('#bNotes').open=false;$('#bAsk').textContent=(k[0]==='center'||k[0]==='pavilion')?`What could the ${k[1]} do or become? Who is it for?`:art?`What do you know about ${k[1]}? What can it do?`:`What do you know about the ${k[1]}? What can it do?`;$('#bMsg').textContent='';
+    $('#bDel').hidden=!(art&&(mineIds.has(art.id)||canMod));
+    fillBeing();closeAll();$('#beingCard').classList.add('open');$('#beingCard').scrollTop=0}
+  window.__fillBeing=fillBeing;window.__openBeing=openBeing;
+  $('#bDel').onclick=async()=>{if(!bCur||bCur[0]!=='art')return;try{await DB.del(bCur[3]);if(DB.del===local.del)pieces2=store.get('pc2-pieces',[]);render();closeAll();toast('Your artifact was removed.')}catch(e){toast('That could not be removed.')}};
+  window.__aboutBlock=p=>{const d=document.createElement('details'),sm=document.createElement('summary');sm.textContent=p.you?'About you':'About the '+p.name;d.appendChild(sm);if(p.you){const f=document.createElement('p');f.className='bf';f.textContent='You are in the field too. What do you know, what can you do, and who do you bring with you?';d.appendChild(f);return d}let fact='',ln=[],voice='';
+    if(p.key&&p.key.startsWith('art:')){const a=pieces2.find(q=>q.id===p.key.slice(4));if(a){fact=String(a.desc||'');voice=a.voice?String(a.voice):'';const u=safeUrl(a.link||'');if(u)ln=[['Learn more',u]]}}
+    else{fact=FACTS[p.name]||'';ln=LINKS[p.name]||[];const kd=kindByName(p.name),lines=kd&&V[kd]||[];if(lines.length)voice=lines[Math.random()*lines.length|0]}
+    if(voice){const v=document.createElement('p');v.className='av';v.textContent='“'+voice+'”';d.appendChild(v)}
+    if(fact){const f=document.createElement('p');f.className='bf';f.textContent=fact;d.appendChild(f)}
+    if(ln.length){const ul=document.createElement('ul');ul.className='links';fillLinks(ul,ln);d.appendChild(ul)}
+    if(!voice&&!fact&&!ln.length){const f=document.createElement('p');f.className='bf';f.textContent='No one has written about it yet.';d.appendChild(f)}
+    return d};
   $('#bForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('#bText').value.trim(),by=$('#bBy').value.trim();if(!bCur)return;if(!text){$('#bMsg').textContent='Write something first.';return}
     const go=$('#bGo');go.disabled=true;
     try{const id=await DB.add({kind:'idea',about:bCur[1],text,name:by,at:Date.now()});markMine(id);if(DB.add===local.add){pieces2=store.get('pc2-pieces',[]);render()}$('#bText').value='';$('#bMsg').textContent='Shared. Thank you.';fillBeing()}
@@ -708,20 +937,21 @@ function onScroll(){if(!still){const H=innerHeight,y=scrollY;pieces.forEach(p=>{
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll);if(me.classList.contains('on')&&!meDrag){me.classList.add('walk');clearTimeout(walkT);walkT=setTimeout(()=>me.classList.remove('walk'),160)}},{passive:true});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){[['.whalebox',[6,58,30,74,44]],['.eel',[12,70,38,84,24,56,90]],['.school',[8,62,30,78]]].forEach(([q,xs])=>document.querySelectorAll(q).forEach((e,i)=>{e.style.left=xs[i%xs.length]+'%';e.style.transform='none'}))}
 addEventListener('resize',()=>{moveMe();measure();onScroll()});addEventListener('load',()=>{measure();onScroll()});measure();onScroll();
+const nm=p=>p&&p.you?'you':'the '+p.name,up=t=>t.replace(/^./,c=>c.toUpperCase());
 const FIELD=(()=>{const R=(a,b)=>a+Math.random()*(b-a),KEY='pc2-kin',kin=new Set(store.get(KEY,[])),m=$('#fmeter'),card=$('#missionCard'),svg=$('#kinlines'),NS='http://www.w3.org/2000/svg';
-  const EV=[{"t": "HEAT ISLAND", "felt": "The neighborhood beside the Port burns hottest. The trees were cut for parking and scrap yards, because land here was cheap and the people living here were never asked.", "m": "MUTUAL AID", "how": "Instead of waiting for those who profit to fix it, neighbors keep each other alive directly, building shade, water and cool rooms, and build power together while they do.", "q": "How do the {A} and the {B} keep the neighborhood cool without waiting for anyone’s permission?"}, {"t": "SMOKE OVER THE PLAYGROUND", "felt": "The scrap pile is smoldering again. It was always cheaper for the owners to let it burn than to clean it up, and the smoke drifts over the school.", "m": "REFUSE THE HARM", "how": "This harm cannot continue anymore! They should be stopped. Resistance starts by naming who profits from a harm and who pays for it.", "q": "How do the {A} and the {B} stop the burning for good, and who do they need on their side?"}, {"t": "KING TIDE", "felt": "The water is rising over the shore path. The seawall plan protects the warehouses, not the people who fish and walk here.", "m": "DESIGN WITH THE CYCLE", "how": "Profit fights the tide to protect property. Living with water means making room for it, and deciding together whose shore is protected.", "q": "How do the {A} and the {B} live with the rising water so the shore stays everyone’s?"}, {"t": "THE GRID GOES DARK", "felt": "A storm took out the power. The company restores the wealthy side of the river first, and the homes by the Port wait again.", "m": "OWN THE POWER TOGETHER", "how": "Energy doesn’t have to be bought from someone. Sun, wind and tide can be generated, owned and shared by the people who use them.", "q": "How do the {A} and the {B} make power that no company can switch off?"}, {"t": "THIN SHELVES", "felt": "Food prices climbed overnight. The shelves aren’t empty, but most people here can’t afford what’s on them.", "m": "FEED EACH OTHER", "how": "When food is only a product, hunger is profitable. Growing, saving seeds and sharing meals takes food back out of the market.", "q": "How do the {A} and the {B} feed everyone without anything being sold?"}, {"t": "OIL IN THE RAIN", "felt": "Rain washes oil from the old lots into the bay. The companies that left it are long gone. The mussels are still here, closing up.", "m": "MAKE KIN", "how": "Capitalism treats the marsh as a resource or a dump. Kinship treats it as a relative: someone you owe care to, and who cares for you back.", "q": "How do the {A} and the {B} heal the bay as family, not as property?"}, {"t": "FOR SALE", "felt": "Now that the shore is beautiful again, developers want to buy it. Rents are rising, and the people who restored it are being priced out.", "m": "KEEP IT COMMON", "how": "Land held together can’t be sold out from under people. A commons lives through shared rules: who uses it, who tends it, who decides.", "q": "How do the {A} and the {B} make sure the Port can never be sold again?"}, {"t": "SCRAP BARGE ADRIFT", "felt": "A barge of the old owners’ scrap washed up on the shore: things made to be thrown away so that more could be sold.", "m": "REPAIR AND REUSE", "how": "Refuse the cycle of buy, break, replace. Mending and repurposing what’s already here is a quiet way of leaving the market.", "q": "What do the {A} and the {B} make from the scrap, and who gets to use it?"}, {"t": "BURNOUT", "felt": "Everyone is working two jobs and organizing at night. The field is thin with tiredness.", "m": "REST AND CARE", "how": "A system that measures worth by productivity wants you exhausted. Resting and caring for each other is resistance, and it keeps the movement alive.", "q": "How do the {A} and the {B} make time to rest and care for each other, even when there’s so much to do?"},{"t": "FUEL SHOCK", "felt": "Fuel prices spiked again. Bus and ferry fares went up, and the people furthest from work pay the most to get there.", "m": "CLOSE THE LOOP", "how": "Waste is only waste in a system built to sell more. Turn scraps into fuel and soil, and keep the energy circulating where it was made.", "q": "How do the {A} and the {B} keep people moving and warm on what the Port already throws away?"},{"t": "COMBINED SEWER OVERFLOW", "felt": "Heavy rain fills the old pipes until they burst. Rain and sewage pour into the river together at the outfalls just upstream.", "m": "SLOW THE WATER", "how": "Instead of rushing water away in pipes, let the land drink it. Marsh, rain gardens, soil and trees hold the storm where it falls.", "q": "How do the {A} and the {B} catch the rain before it ever reaches the pipes?"},{"t": "ALGAE BLOOM", "felt": "Too much nitrogen washed down the river. Green algae is smothering the eelgrass, and the water is running out of oxygen.", "m": "FEED THE SOIL, NOT THE BAY", "how": "Nutrients are only pollution in the wrong place. Composted and grown into food, they feed people instead of choking the river.", "q": "How do the {A} and the {B} turn what is choking the bay into food?"}];
+  const EV=[{"t": "HEAT ISLAND", "felt": "The neighborhood beside the Port burns hottest. The trees were cut for parking and scrap yards, because land here was cheap and the people living here were never asked.", "m": "MUTUAL AID", "how": "Neighbors keeping each other cool.", "q": "How do the {A} and the {B} keep the neighborhood cool without waiting for anyone’s permission?"}, {"t": "SMOKE OVER THE PLAYGROUND", "felt": "The scrap pile is smoldering again. It was always cheaper for the owners to let it burn than to clean it up, and the smoke drifts over the school.", "m": "REFUSE THE HARM", "how": "Naming the harm and stopping it.", "q": "How do the {A} and the {B} stop the burning for good, and who do they need on their side?"}, {"t": "KING TIDE", "felt": "The water is rising over the shore path. The seawall plan protects the warehouses, not the people who fish and walk here.", "m": "DESIGN WITH THE CYCLE", "how": "Making room for the water.", "q": "How do the {A} and the {B} live with the rising water so the shore stays everyone’s?"}, {"t": "THE GRID GOES DARK", "felt": "A storm took out the power. The company restores the wealthy side of the river first, and the homes by the Port wait again.", "m": "OWN THE POWER TOGETHER", "how": "Energy made and shared by its users.", "q": "How do the {A} and the {B} make power that no company can switch off?"}, {"t": "THIN SHELVES", "felt": "Food prices climbed overnight. The shelves aren’t empty, but most people here can’t afford what’s on them.", "m": "FEED EACH OTHER", "how": "Growing and sharing food.", "q": "How do the {A} and the {B} feed everyone without anything being sold?"}, {"t": "OIL IN THE RAIN", "felt": "Rain washes oil from the old lots into the bay. The companies that left it are long gone. The mussels are still here, closing up.", "m": "MAKE KIN", "how": "Caring for the land as kin.", "q": "How do the {A} and the {B} heal the bay as family, not as property?"}, {"t": "FOR SALE", "felt": "Now that the shore is beautiful again, developers want to buy it. Rents are rising, and the people who restored it are being priced out.", "m": "KEEP IT COMMON", "how": "Land held in common.", "q": "How do the {A} and the {B} make sure the Port can never be sold again?"}, {"t": "SCRAP BARGE ADRIFT", "felt": "A barge of the old owners’ scrap washed up on the shore: things made to be thrown away so that more could be sold.", "m": "REPAIR AND REUSE", "how": "Mending what is already here.", "q": "What do the {A} and the {B} make from the scrap, and who gets to use it?"}, {"t": "BURNOUT", "felt": "Everyone is working two jobs and organizing at night. The field is thin with tiredness.", "m": "REST AND CARE", "how": "Rest as resistance.", "q": "How do the {A} and the {B} make time to rest and care for each other, even when there’s so much to do?"},{"t": "FUEL SHOCK", "felt": "Fuel prices spiked again. Bus and ferry fares went up, and the people furthest from work pay the most to get there.", "m": "CLOSE THE LOOP", "how": "Turning waste into something useful.", "q": "How do the {A} and the {B} keep people moving and warm on what the Port already throws away?"},{"t": "COMBINED SEWER OVERFLOW", "felt": "Heavy rain fills the old pipes until they burst. Rain and sewage pour into the river together at the outfalls just upstream.", "m": "SLOW THE WATER", "how": "Letting the land drink the rain.", "q": "How do the {A} and the {B} catch the rain before it ever reaches the pipes?"},{"t": "ALGAE BLOOM", "felt": "Too much nitrogen washed down the river. Green algae is smothering the eelgrass, and the water is running out of oxygen.", "m": "FEED THE SOIL, NOT THE BAY", "how": "Returning nutrients to the soil.", "q": "How do the {A} and the {B} turn what is choking the bay into food?"}];
   let level=.2,flare=null,next=Infinity,pick=null,pend=null,last=-1,started=false,sent=0;
   const hears=n=>!!flare||kin.has(n);
   const garble=t=>{const g='░▒▓·~:¦';return t.replace(/\S/g,()=>Math.random()<.8?g[Math.random()*g.length|0]:'·').slice(0,46)};
-  const keyOf=el=>{for(const c of ['whalebox','school','eel'])if(el.classList.contains(c))return c+':'+[...document.querySelectorAll('.'+c)].indexOf(el);return 'img:'+el.getAttribute('src')};
-  const find=k=>{if(!k)return null;const [c,v]=[k.slice(0,k.indexOf(':')),k.slice(k.indexOf(':')+1)];if(c==='img')return scene.querySelector(`img.it[src="${CSS.escape(v)}"]`);return document.querySelectorAll('.'+c)[+v]||null};
+  const keyOf=el=>{if(el.id==='me')return 'me:';if(el.dataset&&el.dataset.aid)return 'art:'+el.dataset.aid;for(const c of ['whalebox','school','eel'])if(el.classList.contains(c))return c+':'+[...document.querySelectorAll('.'+c)].indexOf(el);return 'img:'+el.getAttribute('src')};
+  const find=k=>{if(!k)return null;const [c,v]=[k.slice(0,k.indexOf(':')),k.slice(k.indexOf(':')+1)];if(c==='img')return scene.querySelector(`img.it[src="${CSS.escape(v)}"]`);if(c==='me')return $('#me');if(c==='art')return contrib.querySelector(`.artp[data-aid="${CSS.escape(v)}"]`);return document.querySelectorAll('.'+c)[+v]||null};
   const mid=el=>{const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,on:r.bottom>-200&&r.top<innerHeight+200&&r.width>0}};
   const curve=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(90,Math.abs(a.x-b.x)*.2+20);return`M${a.x|0} ${a.y|0}Q${mx|0} ${my|0} ${b.x|0} ${b.y|0}`};
   function start(){let i;do i=Math.random()*EV.length|0;while(i===last&&EV.length>1);last=i;flare={ev:EV[i],until:Date.now()+45000};document.body.classList.add('flare');const fa=$('#falert');$('#faT').textContent=EV[i].t;$('#faF').textContent=EV[i].felt;fa.hidden=false;clearTimeout(fa._t);fa._t=setTimeout(()=>{fa.hidden=true},9000)}
   function end(){$('#falert').hidden=true;flare=null;document.body.classList.remove('flare');pick=null;next=Date.now()+R(55,85)*1000}
   function meter(){const n=10,f=Math.round(level*n),now=Date.now();const bars='▮'.repeat(f)+'▯'.repeat(n-f),ut=(level*48+R(-.4,.4)).toFixed(1);
     let st;if(flare){const left=Math.max(0,Math.ceil((flare.until-now)/1000));st=`<b style="color:#da33d5">FLARE · ${flare.ev.t}</b><br><span class="st">${pick?'now touch a second being':'listen. touch two beings to connect'} · ${left}s</span>`}
-    else if(!started)st=`<span class="st">faint · tap into the field to listen</span>`;else st=`<span class="st">quiet · you can hear ${kin.size?kin.size+' kin':'no one yet'}</span>`;
+    else if(!started)st=`<span class="st">faint</span>`;else st=`<span class="st">quiet · you can hear ${kin.size?kin.size+' kin':'no one yet'}</span>`;
     m.innerHTML=`FIELD <span class="bars">${bars}</span> ${ut} μT<br>${st}`}
   setInterval(()=>{if(document.body.classList.contains('locked'))return;if(!started){level+=(.08+Math.sin(Date.now()/2200)*.04-level)*.2;meter();return}const now=Date.now(),hold=card.classList.contains('open');
     if(!flare&&now>next)start();if(flare&&now>flare.until&&!hold)end();
@@ -738,24 +968,24 @@ const FIELD=(()=>{const R=(a,b)=>a+Math.random()*(b-a),KEY='pc2-kin',kin=new Set
     else if(pick){const e=find(pick.key);if(e)h+=dot(mid(e),'sel')}
     if(h!==svg._h){svg.innerHTML=h;svg._h=h}requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
-  function link(k,el){if(!flare||!k)return;const p={name:k[1],lat:k[2]||'',key:keyOf(el)};
-    if(!pick){pick=p;toast('Connected to the '+p.name+'. Now touch a second being.');return}
+  function link(k,el){if(!flare||!k)return;const p={name:k[1],lat:k[2]||'',key:keyOf(el)};if(k[0]==='you')p.you=true;
+    if(!pick){pick=p;toast('Connected to '+(p.you?'yourself':nm(p))+'. Now touch a second being.');return}
     if(pick.name===p.name){toast('Choose a different being to connect with.');return}
     pend={a:pick,b:p,ev:flare.ev};pick=null;
-    $('#mEv').textContent='FLARE · '+pend.ev.t;$('#mFelt').textContent=pend.ev.felt;$('#mM').textContent='METHOD · '+pend.ev.m;$('#mHow').textContent=pend.ev.how;$('#mT').textContent=`The ${pend.a.name} and the ${pend.b.name}`;
-    $('#mQ').textContent=pend.ev.q.replace('{A}',pend.a.name).replace('{B}',pend.b.name);$('#mMsg').textContent='';closeAll();card.classList.add('open');setTimeout(()=>$('#mText').focus(),300)}
+    $('#mEv').textContent='FLARE · '+pend.ev.t;$('#mFelt').textContent=pend.ev.felt;$('#mM').textContent='METHOD · '+pend.ev.m;$('#mHow').textContent=pend.ev.how;$('#mT').textContent=up(nm(pend.a))+' and '+nm(pend.b);
+    $('#mQ').textContent=pend.ev.q.replace('the {A}',nm(pend.a)).replace('the {B}',nm(pend.b)).replace('{A}',pend.a.name).replace('{B}',pend.b.name);{const A=$('#mAbout');A.textContent='';if(window.__aboutBlock)A.append(window.__aboutBlock(pend.a),window.__aboutBlock(pend.b))}$('#mMsg').textContent='';closeAll();card.classList.add('open');setTimeout(()=>$('#mText').focus(),300)}
   new MutationObserver(()=>{if(!card.classList.contains('open'))pend=null}).observe(card,{attributes:true,attributeFilter:['class']});
   $('#mForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('#mText').value.trim(),by=$('#mBy').value.trim();if(!pend)return;
     if(!text){$('#mMsg').textContent='Write what you make together.';return}
     const go=$('#mGo');go.disabled=true;const P=pend;
     const o={kind:'mission',ev:P.ev.t,method:P.ev.m,a:P.a,b:P.b,text,by,name:by,at:Date.now()};
     try{const id=await DB.add(o);markMine(id);if(DB.add===local.add){pieces2=store.get('pc2-pieces',[]);render()}
-      kin.add(P.a.name);kin.add(P.b.name);store.set(KEY,[...kin]);
-      sent++;toast(`Now you can hear the ${P.a.name} and the ${P.b.name}, even when the field is quiet. Your mission is in the Field Notes.`);
+      if(!P.a.you)kin.add(P.a.name);if(!P.b.you)kin.add(P.b.name);store.set(KEY,[...kin]);
+      sent++;toast(P.a.you||P.b.you?`Now you can hear ${nm(P.a.you?P.b:P.a)}, even when the field is quiet. Your mission is in the Field Notes.`:`Now you can hear the ${P.a.name} and the ${P.b.name}, even when the field is quiet. Your mission is in the Field Notes.`);
       $('#mText').value='';closeAll()}
     catch(err){$('#mMsg').textContent='That could not be saved. Try again.'}
     go.disabled=false});
-  return{hears,garble,link,flaring:()=>!!flare,isKin:n=>kin.has(n)}})();
+  return window.__FIELD={hears,garble,link,flaring:()=>!!flare,isKin:n=>kin.has(n)}})();
 
 }
 </script>
